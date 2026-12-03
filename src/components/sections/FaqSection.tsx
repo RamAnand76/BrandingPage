@@ -97,7 +97,7 @@ export const FaqSection = () => {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl lg:text-[44px] font-medium tracking-tight text-white mb-4"
           >
-            Frequently Asked Questions
+            Frequently Asked <span className="accent-text">Questions</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
@@ -147,7 +147,7 @@ export const FaqSection = () => {
                 }}
                 className={`px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium transition-all duration-300 ${
                   isActive 
-                    ? 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.1)]' 
+                    ? 'bg-[#2563eb] text-white border border-[#2563eb] shadow-[0_0_20px_rgba(37,99,235,0.45)]' 
                     : 'bg-transparent text-neutral-400 border border-white/10 hover:text-white hover:border-white/30 hover:bg-white/[0.02]'
                 }`}
               >
@@ -188,7 +188,7 @@ export const FaqSection = () => {
                       
                       <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
                         isOpen 
-                          ? "border-white/20 bg-white/10 text-white" 
+                          ? "border-[#3b82f6]/40 bg-[#2563eb]/15 text-[#93c5fd]" 
                           : "border-white/10 bg-transparent text-neutral-400"
                       }`}>
                         {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -232,7 +232,7 @@ export const FaqSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="mt-12 p-6 md:p-8 bg-white/[0.02] border border-white/10 rounded-[1.5rem] flex flex-col sm:flex-row justify-between items-center gap-6"
+          className="mt-12 p-6 md:p-8 bg-gradient-to-r from-[#2563eb]/[0.14] via-[#6366f1]/[0.06] to-transparent border border-[#3b82f6]/25 rounded-[1.5rem] flex flex-col sm:flex-row justify-between items-center gap-6"
         >
           <div className="text-center sm:text-left">
             <h3 className="text-white font-medium text-lg mb-1 tracking-tight">Still have questions?</h3>

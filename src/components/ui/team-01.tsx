@@ -24,7 +24,7 @@ export interface TeamMember {
 // Adapted from team-01: data comes in as props, and the website icon is dropped because we have
 // no personal sites to link to. Like the original, the shape and colour live inside each portrait PNG
 // (public/team), so the component only has to place the image.
-const Team = ({ badge, title, members }: { badge: string; title: string; members: TeamMember[] }) => (
+const Team = ({ badge, title, members }: { badge: string; title: React.ReactNode; members: TeamMember[] }) => (
   <section className="relative bg-black py-16 md:py-24 overflow-hidden">
     <div className="mx-auto max-w-[1240px] px-6 md:px-12 flex flex-col items-center gap-12 md:gap-16">
       <motion.div

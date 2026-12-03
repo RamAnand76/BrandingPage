@@ -59,7 +59,7 @@ export const CaseStudiesList = () => {
                 onClick={() => setFilter(f)}
                 className={`px-4 py-2 rounded-full border text-[11px] md:text-xs uppercase tracking-[0.14em] transition-colors ${
                   filter === f
-                    ? "bg-white text-black border-white"
+                    ? "bg-[#2563eb] text-white border-[#2563eb] shadow-[0_0_20px_rgba(37,99,235,0.4)]"
                     : "border-white/15 text-white/70 hover:border-[#3b82f6]/60 hover:text-white"
                 }`}
               >

@@ -135,7 +135,7 @@ export default function CareersPage() {
 
         {/* Why We Do It */}
         <motion.section variants={itemVariants} className="text-center mb-28 max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 tracking-tight">Why we do it</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 tracking-tight">Why we <span className="accent-text">do it</span></h2>
           <p className="text-neutral-400 text-base md:text-lg font-light leading-relaxed">
             We want to see businesses expand their limits and scale to millions of users.
             Monolithic software doesn&apos;t keep pace with shifting markets. We craft design-driven,
@@ -148,7 +148,7 @@ export default function CareersPage() {
         {/* Open Positions Filter & Accordion */}
         <motion.section variants={itemVariants} className="mb-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white">Open Positions</h2>
+            <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white">Open <span className="accent-text">Positions</span></h2>
             
             <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
               {/* Search Bar */}
@@ -273,10 +273,10 @@ export default function CareersPage() {
                         {pos.title}
                       </span>
                       <div className="flex gap-2">
-                        <span className="text-xs text-neutral-400 font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.02]">
+                        <span className="text-xs text-[#67e8f9] font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10">
                           {pos.location}
                         </span>
-                        <span className="text-xs text-neutral-400 font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.02]">
+                        <span className="text-xs text-[#a5b4fc] font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-[#6366f1]/30 bg-[#6366f1]/10">
                           {pos.experience}
                         </span>
                       </div>

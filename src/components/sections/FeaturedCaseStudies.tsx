@@ -16,7 +16,7 @@ export const FeaturedCaseStudies = () => (
             Case studies
           </span>
           <h2 className="mt-5 max-w-[16ch] text-[clamp(34px,6vw,76px)] leading-[1.02] tracking-[-0.035em] font-extrabold text-white">
-            How we build, project by project
+            How we build, <span className="accent-text">project by project</span>
           </h2>
         </div>
         <Link

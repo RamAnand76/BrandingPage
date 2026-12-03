@@ -172,7 +172,7 @@ export const AboutHero = () => {
             {["The standard is broken.", "We rebuilt it."].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.1em]">
                 <motion.span
-                  className={`block ${i ? "text-white/70" : ""}`}
+                  className={`block ${i ? "accent-text" : ""}`}
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1, delay: 0.15 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -230,7 +230,7 @@ export const AboutHero = () => {
         <section className="pb-16 md:pb-20">
           <Eyebrow>Why us</Eyebrow>
           <h2 className="mt-5 max-w-[18ch] text-[clamp(34px,6vw,76px)] font-extrabold tracking-[-0.035em] leading-[1.02]">
-            Why teams choose <span className="text-white/45">Rhevez</span>
+            Why teams choose <span className="accent-text">Rhevez</span>
           </h2>
           <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4">
             {VALUES.map((v, i) => (

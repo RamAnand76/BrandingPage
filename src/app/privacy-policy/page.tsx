@@ -59,7 +59,7 @@ const PrivacyPolicyPage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-[clamp(34px,6vw,76px)] leading-[1.02] tracking-[-0.035em] font-extrabold mb-4 text-white"
+            className="text-[clamp(34px,6vw,76px)] leading-[1.02] tracking-[-0.035em] font-extrabold mb-4 accent-text"
         >
             Privacy Policy
         </motion.h1>
