@@ -48,7 +48,7 @@ const slugify = (s: string) =>
 
 export const caseStudies: CaseStudy[] = works
   .map((w) => {
-    const link = w.link.startsWith("#") ? null : w.link;
+    const link = w.link.startsWith("#") || w.link.startsWith("/") ? null : w.link; // internal links point at the case study itself
     return {
       slug: slugify(w.title),
       title: w.title,

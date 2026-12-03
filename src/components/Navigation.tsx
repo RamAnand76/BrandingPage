@@ -36,7 +36,7 @@ const Navigation = () => {
       <button
         onClick={() => setMenuOpen(true)}
         aria-label="Open menu"
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] w-12 h-12 rounded-md bg-[#111]/80 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-[#222]/90 transition-colors md:hidden"
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] w-12 h-12 rounded-md bg-[#111]/80 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-[#222]/90 transition-colors lg:hidden"
       >
         <Menu className="w-5 h-5 text-white/80" />
       </button>
@@ -46,7 +46,7 @@ const Navigation = () => {
         {!scrolled && (
           <motion.nav
             key="full-nav"
-            className="fixed w-full flex items-center justify-between px-6 md:px-12 py-8 top-[1%] left-0 z-[100]"
+            className="fixed inset-x-0 mx-auto w-full max-w-[1800px] flex items-center justify-between px-6 md:px-12 py-8 top-[1%] z-[100]"
             initial={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}

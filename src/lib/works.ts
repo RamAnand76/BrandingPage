@@ -57,6 +57,6 @@ export const works = [
     ],
     alt: "Business Management Platform - Rhevez OS",
     tags: ["Web App", "PWA", "SaaS"],
-    link: "/our-works/rhevez-os",
+    link: "/case-studies/rhevez-os",
   }
 ];
