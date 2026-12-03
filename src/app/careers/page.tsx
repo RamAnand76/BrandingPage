@@ -273,10 +273,10 @@ export default function CareersPage() {
                         {pos.title}
                       </span>
                       <div className="flex gap-2">
-                        <span className="text-xs text-[#67e8f9] font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10">
+                        <span className="text-[13px] text-[#67e8f9]">
                           {pos.location}
                         </span>
-                        <span className="text-xs text-[#a5b4fc] font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-[#6366f1]/30 bg-[#6366f1]/10">
+                        <span className="text-[13px] text-[#a5b4fc]">
                           {pos.experience}
                         </span>
                       </div>

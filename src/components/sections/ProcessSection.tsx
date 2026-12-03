@@ -72,12 +72,10 @@ export const ProcessSection = () => {
           className="sticky top-0 h-screen overflow-hidden bg-black"
           style={{ zoom: "calc(1 / var(--page-zoom, 1))" }}
         >
-          <div className="absolute -top-40 left-[15%] w-[620px] h-[620px] rounded-full bg-[#2563eb]/10 blur-[140px] pointer-events-none" />
-          <div className="absolute -bottom-52 right-[8%] w-[700px] h-[700px] rounded-full bg-[#22d3ee]/[0.06] blur-[160px] pointer-events-none" />
 
           {/* Eyebrow */}
-          <div className="absolute top-24 md:top-28 left-6 md:left-14 flex items-center gap-3 text-[11px] md:text-xs tracking-[0.28em] uppercase text-white/70 font-medium z-10">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]" />
+          <div className="absolute top-24 md:top-28 left-6 md:left-14 flex items-center gap-3 text-[11px] md:text-xs tracking-[0.16em] uppercase text-white/70 font-medium z-10">
+            
             Our formula for predictable scale
           </div>
 

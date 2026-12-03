@@ -129,8 +129,8 @@ export const CaseStudyView = ({ study, next }: { study: CaseStudy; next: CaseStu
         </motion.div>
 
         <div className="relative max-w-[1240px] w-full mx-auto">
-          <Link href="/case-studies" className="inline-flex items-center gap-3 text-[11px] tracking-[0.28em] uppercase text-white/70 hover:text-white transition-colors">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]" />
+          <Link href="/case-studies" className="inline-flex items-center gap-3 text-[11px] tracking-[0.16em] uppercase text-white/70 hover:text-white transition-colors">
+            
             Case study · {study.categories.join(" · ")}
           </Link>
 
@@ -225,7 +225,7 @@ export const CaseStudyView = ({ study, next }: { study: CaseStudy; next: CaseStu
               }}
               className={`min-h-[78vh] md:min-h-screen flex flex-col justify-center max-w-[48ch] transition-opacity duration-500 ${active === i ? "opacity-100" : "opacity-35"}`}
             >
-              <span className="text-[11px] tracking-[0.28em] uppercase text-[#3b82f6]">
+              <span className="text-[11px] tracking-[0.16em] uppercase text-[#3b82f6]">
                 {c.n} / {c.label}
               </span>
               <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] leading-[1.02] font-extrabold tracking-[-0.03em]">{c.title}</h2>
@@ -284,8 +284,8 @@ export const CaseStudyView = ({ study, next }: { study: CaseStudy; next: CaseStu
 
       {/* PROCESS STRIP */}
       <section className="max-w-[1240px] mx-auto px-6 md:px-12 py-24 md:py-32">
-        <div className="flex items-center gap-3 text-[11px] tracking-[0.28em] uppercase text-white/70">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]" />
+        <div className="flex items-center gap-3 text-[11px] tracking-[0.16em] uppercase text-white/70">
+          
           Our formula
         </div>
         <h3 className="mt-4 mb-12 md:mb-14 text-[clamp(30px,4.2vw,56px)] leading-[1.05] font-extrabold tracking-[-0.03em]">
@@ -315,7 +315,7 @@ export const CaseStudyView = ({ study, next }: { study: CaseStudy; next: CaseStu
       {/* NEXT */}
       <footer className="border-t border-white/12 px-6 md:px-12 py-24 md:py-32">
         <div className="max-w-[1240px] mx-auto">
-          <small className="text-[11px] tracking-[0.28em] uppercase text-white/45">Next case study</small>
+          <small className="text-[11px] tracking-[0.16em] uppercase text-white/45">Next case study</small>
           <Link
             href={`/case-studies/${next.slug}`}
             className="mt-4 block text-[clamp(44px,9vw,132px)] leading-[0.95] font-extrabold tracking-[-0.04em] text-white hover:text-[#22d3ee] transition-colors duration-500"

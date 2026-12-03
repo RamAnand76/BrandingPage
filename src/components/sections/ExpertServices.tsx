@@ -97,12 +97,11 @@ export const ExpertServices = () => {
 
   return (
     <section className="relative bg-black py-20 md:py-32 overflow-hidden">
-      <div className="absolute -top-40 right-[10%] w-[560px] h-[560px] rounded-full bg-[#2563eb]/[0.08] blur-[150px] pointer-events-none" />
 
       <div className="relative max-w-[1240px] mx-auto px-6 md:px-12">
         <div className="mb-12 md:mb-20">
-          <div className="flex items-center gap-3 text-[11px] md:text-xs tracking-[0.28em] uppercase text-white/70 font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]" />
+          <div className="flex items-center gap-3 text-[11px] md:text-xs tracking-[0.16em] uppercase text-white/70 font-medium">
+            
             What we do
           </div>
           <h2 className="mt-5 text-[clamp(34px,6vw,76px)] leading-[1.02] tracking-[-0.035em] font-extrabold text-white max-w-[16ch]">

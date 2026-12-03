@@ -34,8 +34,8 @@ const VisionBackdrop = () => (
       />
     ))}
     <motion.div
-      className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.9)_1.2px,transparent_1.2px)] [background-size:22px_22px]"
-      animate={{ backgroundPosition: ["0px 0px", "22px 22px"] }}
+      className="absolute inset-0 opacity-60 [background-image:repeating-linear-gradient(to_bottom,rgba(255,255,255,0.12)_0_1px,transparent_1px_38px)]"
+      animate={{ backgroundPosition: ["0px 0px", "0px 38px"] }}
       transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
     />
     {/* keeps the statement legible against the bright motion */}
@@ -77,8 +77,8 @@ const AboutSection = () => {
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 [background:radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,50%),rgba(59,130,246,0.2),transparent_70%)]"
             />
-            <span className="relative inline-flex items-center gap-2.5 text-[11px] tracking-[0.28em] uppercase text-white/80">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]" />
+            <span className="relative inline-flex items-center text-[13px] text-white/60">
+              
               Vision
             </span>
             {/* div, not p: AiStreamingText renders a div, which is invalid inside a paragraph */}
@@ -109,7 +109,7 @@ const AboutSection = () => {
             className="group relative min-h-[380px] md:min-h-[480px] p-8 md:p-12 border-t md:border-t-0 md:border-l border-white/10 overflow-hidden flex flex-col justify-center"
           >
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_100%_100%,rgba(37,99,235,0.22),transparent_70%)]" />
-            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom_left,black,transparent_70%)]" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:repeating-linear-gradient(to_bottom,rgba(255,255,255,0.07)_0_1px,transparent_1px_38px)] [mask-image:linear-gradient(to_bottom_left,black,transparent_70%)]" />
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 [background:radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,50%),rgba(59,130,246,0.18),transparent_70%)]"

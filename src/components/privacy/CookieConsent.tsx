@@ -10,8 +10,8 @@ const OrbitMark = () => (
   <div aria-hidden className="relative h-11 w-11 shrink-0">
     <motion.span
       className="absolute inset-0 rounded-full border border-[#3b82f6]/50"
-      animate={{ scale: [1, 1.5], opacity: [0.6, 0] }}
-      transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut" }}
+      animate={{ scale: [1, 1.35], opacity: [0.5, 0] }}
+      transition={{ duration: 3.2, repeat: Infinity, ease: "easeOut", repeatDelay: 1.2 }}
     />
     <span className="absolute inset-0 rounded-full border border-white/15 bg-white/[0.04]" />
     <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3b82f6] shadow-[0_0_12px_#3b82f6]" />
@@ -54,20 +54,14 @@ export const CookieConsent = () => {
           className="fixed bottom-24 left-4 right-4 z-50 md:bottom-8 md:left-auto md:right-8 md:max-w-[400px]"
         >
           <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#07070b]/90 p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.75)] backdrop-blur-xl">
-            {/* drifting dot grid, fading toward the left */}
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-[0.16] [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:linear-gradient(to_left,black,transparent_65%)]"
-              animate={{ backgroundPosition: ["0px 0px", "18px 18px"] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-            />
             <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#2563eb]/25 blur-3xl" />
-            {/* light sweeping along the top edge */}
+            {/* the top edge lights up once as the notice arrives, then stays quiet */}
             <motion.span
               aria-hidden
-              className="pointer-events-none absolute left-0 top-0 h-px w-1/3 bg-gradient-to-r from-transparent via-[#60a5fa] to-transparent"
-              animate={{ x: ["-100%", "320%"] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", repeatDelay: 1 }}
+              className="pointer-events-none absolute left-0 top-0 h-px w-full origin-left bg-gradient-to-r from-[#60a5fa] via-[#60a5fa]/40 to-transparent"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             />
 
             <button
@@ -81,7 +75,7 @@ export const CookieConsent = () => {
             <div className="relative flex items-start gap-4">
               <OrbitMark />
               <div className="pr-6">
-                <span className="text-[11px] uppercase tracking-[0.28em] text-white/55">Cookies &amp; privacy</span>
+                <span className="text-[13px] text-white/55">Cookies and privacy</span>
                 <p className="mt-2 text-[15px] font-semibold leading-snug tracking-tight">
                   We use cookies to keep the site secure and to understand how it&apos;s used.
                 </p>

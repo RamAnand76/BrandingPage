@@ -13,7 +13,6 @@ export const CaseStudiesList = () => {
 
   return (
     <section className="relative bg-black w-full pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden font-sans">
-      <div className="absolute -top-40 left-[8%] w-[620px] h-[620px] rounded-full bg-[#2563eb]/[0.09] blur-[150px] pointer-events-none" />
 
       <div className="max-w-[1240px] mx-auto px-6 md:px-12 relative z-10">
         {/* Header block, same rhythm as the Works page */}

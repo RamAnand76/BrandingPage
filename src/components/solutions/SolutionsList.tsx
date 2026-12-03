@@ -6,68 +6,76 @@ import { ArrowUpRight } from "lucide-react";
 import { solutions } from "@/lib/solutions";
 
 const Eyebrow = ({ children }: { children: string }) => (
-  <span className="inline-flex items-center gap-2.5 text-[11px] tracking-[0.28em] uppercase text-white/70">
-    <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]" />
+  <span className="inline-flex items-center text-[13px] text-white/60">
+    
     {children}
   </span>
 );
 
-const TINTS = [
-  { glow: "bg-[#2563eb]/45", chip: "text-[#93c5fd] border-[#3b82f6]/30 bg-[#2563eb]/10" },
-  { glow: "bg-[#22d3ee]/35", chip: "text-[#67e8f9] border-[#22d3ee]/30 bg-[#22d3ee]/10" },
-  { glow: "bg-[#6366f1]/45", chip: "text-[#a5b4fc] border-[#6366f1]/30 bg-[#6366f1]/10" },
-  { glow: "bg-[#38bdf8]/35", chip: "text-[#7dd3fc] border-[#38bdf8]/30 bg-[#38bdf8]/10" },
-];
+const LINES = ["What you can", "hire Rhevez for"];
 
-export const SolutionsList = () => (
-  <section className="relative bg-black pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
-    <div className="absolute -top-40 right-[5%] w-[620px] h-[620px] rounded-full bg-[#2563eb]/[0.1] blur-[150px] pointer-events-none" />
-    <div className="relative mx-auto max-w-[1240px] px-6 md:px-12">
-      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
+export const SolutionsList = () => {
+  return (
+    <section className="relative bg-black pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+      <div className="relative mx-auto max-w-[1240px] px-6 md:px-12">
         <Eyebrow>Solutions</Eyebrow>
-        <h1 className="mt-5 max-w-[16ch] text-[clamp(40px,7vw,96px)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white">
-          Packaged outcomes, scoped up front
+        <h1 className="mt-6 text-[clamp(40px,7vw,104px)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white">
+          {LINES.map((line, i) => (
+            <span key={line} className="block overflow-hidden pb-[0.1em]">
+              <motion.span
+                className={`block ${i ? "accent-text" : ""}`}
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, delay: 0.1 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
         </h1>
-        <p className="mt-6 max-w-[56ch] text-base md:text-lg leading-relaxed text-white/65">
-          Services are what we do. Solutions are what you get: a defined result, with a package for where you are today. Each one lists exactly what is included, and the price is agreed after a short scoping call.
+        <p className="mt-7 max-w-[52ch] text-base md:text-lg leading-relaxed text-white/65">
+          Services describe what we do. A solution is the finished result, with a package for each stage you might be at. Prices come after a short call.
         </p>
-      </motion.div>
 
-      <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-4">
-        {solutions.map((s, i) => (
-          <motion.div
-            key={s.slug}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Link
-              href={`/solutions/${s.slug}`}
-              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-7 md:p-9 min-h-[300px] outline-none hover:border-[#3b82f6]/40 focus-visible:ring-2 focus-visible:ring-[#3b82f6] transition-colors duration-500"
+        <div className="mt-16 border-t border-white/10">
+          {solutions.map((s, i) => (
+            <motion.div
+              key={s.slug}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10% 0px" }}
+              transition={{ duration: 0.7, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              style={{ ["--a" as string]: s.accent }}
             >
-              <div aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full blur-3xl opacity-100 transition-opacity duration-500 group-hover:opacity-100 ${TINTS[i % 4].glow}`} />
-              <div className="relative">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">{s.title}</h2>
-                <p className="mt-2 text-white/80">{s.tagline}</p>
-                <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-white/55">{s.summary}</p>
-              </div>
-              <div className="relative mt-8">
-                <div className="flex flex-wrap gap-2">
-                  {s.tiers.map((t) => (
-                    <span key={t.name} className={`rounded-full border px-3 py-1 text-[12px] ${TINTS[i % 4].chip}`}>
-                      {t.name}
-                    </span>
-                  ))}
+              <Link
+                href={`/solutions/${s.slug}`}
+                className="group relative grid grid-cols-1 gap-5 overflow-hidden border-b border-white/10 py-9 outline-none md:grid-cols-[1.25fr_1fr_56px] md:items-center md:gap-10 md:py-12 focus-visible:ring-2 focus-visible:ring-[var(--a)]"
+              >
+                {/* colour sweeps up from the bottom on hover */}
+                <span aria-hidden className="absolute inset-0 -z-0 translate-y-full bg-gradient-to-t from-[var(--a)]/[0.16] to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
+                <div className="relative md:pl-2">
+                  <h2 className="text-[clamp(28px,4vw,56px)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">{s.title}</h2>
+                  <p className="mt-3 text-[15px] text-white/60 md:text-base">{s.tagline}</p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm text-white/80 group-hover:text-white transition-colors">
-                  See packages <ArrowUpRight className="w-4 h-4" />
+                <div className="relative">
+                  <p className="max-w-[42ch] text-[15px] leading-relaxed text-white/60">{s.summary}</p>
+                  <p className="mt-4 text-[13px] text-white/45">
+                    {s.tiers.map((t, k) => (
+                      <span key={t.name}>
+                        {k > 0 && <span className="mx-2 text-[var(--a)]">/</span>}
+                        {t.name}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+                <span className="relative hidden h-12 w-12 place-items-center rounded-full border border-white/20 text-white transition-colors duration-500 group-hover:border-[var(--a)] group-hover:bg-[var(--a)] group-hover:text-black md:grid">
+                  <ArrowUpRight className="h-5 w-5" />
                 </span>
-              </div>
-            </Link>
-          </motion.div>
-        ))}
+              </Link>
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};

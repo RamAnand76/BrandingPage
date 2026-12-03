@@ -11,8 +11,8 @@ export const FeaturedCaseStudies = () => (
     <div className="mx-auto max-w-[1240px] px-6 md:px-12">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
         <div>
-          <span className="inline-flex items-center gap-2.5 text-[11px] tracking-[0.28em] uppercase text-white/70">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6]" />
+          <span className="inline-flex items-center text-[13px] text-white/60">
+            
             Case studies
           </span>
           <h2 className="mt-5 max-w-[16ch] text-[clamp(34px,6vw,76px)] leading-[1.02] tracking-[-0.035em] font-extrabold text-white">
