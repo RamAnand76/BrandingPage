@@ -9,7 +9,7 @@ export const Wordmark = () => {
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.9 }}
     >
-      <div className="relative w-[86%] sm:w-[78%] max-w-[760px]">
+      <div className="relative w-full">
         <Image
           src="/text-white.png"
           alt="Rhevez Official Wordmark"
