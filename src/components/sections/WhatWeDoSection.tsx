@@ -11,7 +11,7 @@ export const WhatWeDoSection = () => {
           Technologies <span className="accent-text">We Use</span>
         </h2>
         <p className="mt-3 text-center text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-          Modern, high-performance foundation power behind every product we build.
+          The tools we build with.
         </p>
       </div>
 

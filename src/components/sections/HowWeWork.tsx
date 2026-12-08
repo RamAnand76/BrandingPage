@@ -164,7 +164,7 @@ export const HowWeWork = () => {
           </span>
           <motion.span
             style={{ opacity: hint }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[11px] tracking-[0.18em] uppercase text-white/60 z-10"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[13px] text-white/60 z-10"
           >
             Scroll to keep moving
           </motion.span>

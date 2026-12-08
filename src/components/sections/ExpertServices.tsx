@@ -20,7 +20,7 @@ const services: {
   {
     id: "01",
     title: "Web & Mobile",
-    hook: "Sites that earn their keep. Apps one tap away.",
+    hook: "Websites, web apps and Android and iOS apps.",
     description:
       "Your website is your first hire: it's there before the sales call. We build fast, secure sites and web apps that turn clicks into customers. And people live in their apps. A well-built Android and iOS app keeps you on their home screen and brings them back.",
     tags: ["Websites", "Web apps", "Android", "iOS"],
@@ -40,7 +40,7 @@ const services: {
   {
     id: "03",
     title: "Cybersecurity",
-    hook: "Sleep easy, locked down.",
+    hook: "Security testing, fixes and monitoring.",
     description:
       "One breach can cost you customers and trust. We find the weak spots, fix them and keep watching, so your business stays protected.",
     tags: ["Audits", "Pen testing", "Monitoring"],
@@ -60,7 +60,7 @@ const services: {
   {
     id: "05",
     title: "Graphic Design",
-    hook: "Look like you mean it.",
+    hook: "Posters, social visuals and brand graphics.",
     description:
       "People decide in seconds. Sharp posters and visuals earn trust before anyone reads a word.",
     tags: ["Graphic design", "Posters"],
@@ -70,7 +70,7 @@ const services: {
   {
     id: "06",
     title: "Motion Graphics",
-    hook: "Give your message momentum.",
+    hook: "Short motion pieces for feeds and ads.",
     description:
       "A feed rewards movement. Short motion pieces explain your offer fast, and people remember what moved.",
     tags: ["Motion graphics", "Video"],
@@ -80,7 +80,7 @@ const services: {
   {
     id: "07",
     title: "NextGen Commercials",
-    hook: "Ads built for how people watch now.",
+    hook: "Vertical video ads for social platforms.",
     description:
       "Skippable is the default now. We make commercials for vertical, fast viewing, so your brand gets watched, not skipped.",
     tags: ["Vertical", "Fast cuts", "Scroll-stopping"],
@@ -105,7 +105,7 @@ export const ExpertServices = () => {
             What we do
           </div>
           <h2 className="mt-5 text-[clamp(34px,6vw,76px)] leading-[1.02] tracking-[-0.035em] font-extrabold text-white max-w-[16ch]">
-            Concept to <span className="text-white/55">global launch.</span>
+            Concept to <span className="text-white/55">launch.</span>
           </h2>
         </div>
 
@@ -220,7 +220,7 @@ export const ExpertServices = () => {
           <p className="text-2xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Got an idea? <span className="text-white/55">Let&apos;s launch.</span>
           </p>
-          <p className="text-sm md:text-base text-white/55 font-light">From concept to global launch.</p>
+          <p className="text-sm md:text-base text-white/55 font-light">Seven services, one team.</p>
         </div>
       </div>
     </section>

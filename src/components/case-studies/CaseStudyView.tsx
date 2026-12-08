@@ -286,7 +286,7 @@ export const CaseStudyView = ({ study, next }: { study: CaseStudy; next: CaseStu
       <section className="max-w-[1240px] mx-auto px-6 md:px-12 py-24 md:py-32">
         <div className="flex items-center gap-3 text-[11px] tracking-[0.16em] uppercase text-white/70">
           
-          Our formula
+          How a project runs
         </div>
         <h3 className="mt-4 mb-12 md:mb-14 text-[clamp(30px,4.2vw,56px)] leading-[1.05] font-extrabold tracking-[-0.03em]">
           Same five steps, every project.

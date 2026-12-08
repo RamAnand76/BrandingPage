@@ -21,12 +21,7 @@ const members = people.map((p) => ({
 }));
 
 const TeamSection = () => (
-  <>
-    <Team badge="Team" title={<>Founders &amp; <span className="accent-text">Partners</span></>} members={members} />
-    <p className="bg-black px-6 pb-16 md:pb-24 text-center max-w-3xl mx-auto text-sm md:text-base leading-relaxed text-gray-400">
-      Our founders and partners bring together a diverse group of visionary leaders, tech pioneers, and strategic advisors. Committed to driving innovation and fostering sustainable growth, they guide Rhevez&apos;s mission to shape the future of digital solutions and empower businesses worldwide.
-    </p>
-  </>
+  <Team badge="Team" title={<>Founders &amp; <span className="accent-text">Partners</span></>} members={members} />
 );
 
 export default TeamSection;

@@ -51,11 +51,11 @@ const Footer = () => {
             />
 
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-[-0.035em] relative z-10 mb-5 max-w-[750px] leading-[1.15] md:leading-[1.12]">
-              Ready to take your product<br />to the next level?
+              Tell us what<br />you&apos;re building.
             </h2>
 
             <p className="text-neutral-400 text-sm md:text-base font-light mb-10 max-w-[500px] relative z-10 tracking-wide">
-              Get in touch and start building with confidence today.
+              After a short call, we send a scope and a cost estimate.
             </p>
 
             <button

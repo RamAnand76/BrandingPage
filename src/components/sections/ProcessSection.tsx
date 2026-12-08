@@ -7,28 +7,28 @@ import { AnimatePresence, motion, useMotionValue, useTransform } from "framer-mo
 const steps = [
   {
     num: "01",
-    title: "Discovery & Alignment",
-    description: "Deep value workshops and scope mapping to lock down exact objectives.",
+    title: "Discovery",
+    description: "Workshops to agree on goals and map the scope.",
   },
   {
     num: "02",
-    title: "Strategy & Architecture",
-    description: "Creating custom technical blueprints, API designs, and database structures.",
+    title: "Architecture",
+    description: "Technical plan, API design and database structure.",
   },
   {
     num: "03",
-    title: "Bespoke Production",
-    description: "Rapid, high-fidelity engineering cycles with continuous designer-led reviews.",
+    title: "Build",
+    description: "Engineering in short cycles, with designers reviewing as we go.",
   },
   {
     num: "04",
-    title: "Hardening & Auditing",
-    description: "Rigid security penetration tests, performance testing, and QA validation.",
+    title: "Testing",
+    description: "Penetration, performance and QA testing before launch.",
   },
   {
     num: "05",
-    title: "Launch & Scaling",
-    description: "Deployment via stable CI/CD pipelines, handover, and real-time monitoring.",
+    title: "Launch",
+    description: "Deployment through CI/CD, handover and monitoring.",
   },
 ];
 
@@ -76,7 +76,7 @@ export const ProcessSection = () => {
           {/* Eyebrow */}
           <div className="absolute top-24 md:top-28 left-6 md:left-14 flex items-center gap-3 text-[11px] md:text-xs tracking-[0.16em] uppercase text-white/70 font-medium z-10">
             
-            Our formula for predictable scale
+            How a project runs
           </div>
 
           {/* Phone: a horizontal step bar replaces the vertical rail so the stage can use the full height */}

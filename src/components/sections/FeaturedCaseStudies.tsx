@@ -54,7 +54,7 @@ export const FeaturedCaseStudies = () => (
                 <h3 className="text-xl font-bold tracking-tight text-white">{c.title}</h3>
                 <p className="mt-1 text-[12px] tracking-[0.14em] uppercase text-white/50">{c.categories.join(" · ")}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-white/80 group-hover:text-white transition-colors">
-                  Read the story <ArrowUpRight className="w-4 h-4" />
+                  See the project <ArrowUpRight className="w-4 h-4" />
                 </span>
               </div>
             </Link>

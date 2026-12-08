@@ -10,7 +10,7 @@ export const works = [
   },
   {
     title: "Haven | Munnar",
-    description: "A private hillside sanctuary in Munnar — tea gardens, mountain air, and quietly luxurious stays. Not just a stay — a retreat that nurtures body and soul.",
+    description: "A private hillside retreat in Munnar, with tea gardens, mountain air and luxury stays.",
     image: "/lovable-uploads/haven.png",
     alt: "Luxury Resort Website Design - Haven Munnar",
     tags: ["Web Design", "UI/UX", "Next.JS"],

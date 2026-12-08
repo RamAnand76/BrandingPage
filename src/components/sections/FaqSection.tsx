@@ -17,13 +17,13 @@ const allFaqs = [
     num: "02",
     category: "General",
     question: "What is your typical project timeline?",
-    answer: "Depending on scope, custom MVP projects take between 4 to 8 weeks. Enterprise software or complex integrations typically span 8 to 16 weeks. We work in highly transparent 2-week agile sprints, providing live staging site updates so you can test features in real-time."
+    answer: "Depending on scope, custom MVP projects take between 4 to 8 weeks. Enterprise software or complex integrations typically span 8 to 16 weeks. We work in 2-week sprints, providing live staging site updates so you can test features in real-time."
   },
   {
     num: "03",
     category: "General",
     question: "How do we get started with your team?",
-    answer: "Getting started is simple. Contact us to schedule a discovery call, after which we will provide a detailed scope of work, technical architecture plan, and cost estimations. Once agreed, we immediately begin sprint kickoff."
+    answer: "Contact us to schedule a discovery call, after which we will provide a detailed scope of work, technical architecture plan, and cost estimations. Once agreed, we immediately begin sprint kickoff."
   },
   {
     num: "04",
@@ -47,7 +47,7 @@ const allFaqs = [
     num: "07",
     category: "Integrations",
     question: "Can you integrate with our existing CRM or ERP?",
-    answer: "Absolutely. We have extensive experience building secure API layers and webhooks to integrate seamlessly with existing enterprise systems like Salesforce, HubSpot, SAP, and custom legacy databases."
+    answer: "We have extensive experience building secure API layers and webhooks to integrate seamlessly with existing enterprise systems like Salesforce, HubSpot, SAP, and custom legacy databases."
   },
   {
     num: "08",
@@ -59,7 +59,7 @@ const allFaqs = [
     num: "09",
     category: "Support",
     question: "Do you provide post-launch support and model updates?",
-    answer: "Yes. Support packages cover server maintenance, security updates, feature additions, and prompt fine-tuning as LLM models upgrade, ensuring your AI systems remain state-of-the-art without hallucination regressions."
+    answer: "Yes. Support packages cover server maintenance, security updates, feature additions, and prompt fine-tuning as LLM models upgrade, so your AI features keep working as the underlying models change."
   }
 ];
 
@@ -106,8 +106,7 @@ export const FaqSection = () => {
             transition={{ delay: 0.1 }}
             className="text-neutral-400 text-base md:text-lg font-light"
           >
-            Everything you need to know.
-          </motion.p>
+                      </motion.p>
         </div>
 
         {/* Search Bar */}

@@ -9,11 +9,11 @@ const GradientBlinds = dynamic(() => import("@/components/ui/GradientBlinds"), {
 
 // Existing copy from the About page; nothing new is claimed here.
 const STATEMENT =
-  "Rhevez was founded on a simple truth: premium engineering and world-class design must live under one roof.";
+  "Rhevez was founded to put engineering and design on the same team, from the first sketch to launch.";
 const VALUES = [
-  { t: "Execution", d: "No bloated timelines or generic code. We ship production-grade work." },
-  { t: "Design-first", d: "Engineering and world-class design under one roof, never handed off." },
-  { t: "Direct partnership", d: "You work with the people building it. No communication layers." },
+  { t: "Execution", d: "We agree the scope and timeline up front, then ship production-grade work." },
+  { t: "Design-first", d: "Designers and engineers work on one team for the whole project." },
+  { t: "Direct partnership", d: "You talk directly to the people building your product." },
   { t: "Built to scale", d: "Digital products made to command attention and grow with you." },
 ];
 const STATS = [

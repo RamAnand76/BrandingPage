@@ -127,7 +127,7 @@ export default function CareersPage() {
         <motion.section variants={itemVariants} className="text-center mb-24 max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 tracking-tight">What we do</h2>
           <p className="text-neutral-400 text-base md:text-lg font-light leading-relaxed">
-            We build state-of-the-art software systems, agentic AI engines, and premium brand identities.
+            We build software, AI agents and brand identities.
             We make scaling simple. Our team builds customized frameworks and interfaces that enable
             enterprises to communicate seamlessly, optimize operations, and unlock scalable growth.
           </p>
@@ -138,8 +138,7 @@ export default function CareersPage() {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 tracking-tight">Why we <span className="accent-text">do it</span></h2>
           <p className="text-neutral-400 text-base md:text-lg font-light leading-relaxed">
             We want to see businesses expand their limits and scale to millions of users.
-            Monolithic software doesn&apos;t keep pace with shifting markets. We craft design-driven,
-            luxurious digital solutions that are easy to maintain, highly performant, and delightful to experience.
+            Software that is hard to change holds them back, so we design and build products that are fast and easy to maintain.
           </p>
         </motion.section>
 
