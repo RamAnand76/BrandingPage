@@ -46,7 +46,7 @@ const Navigation = () => {
         {!scrolled && (
           <motion.nav
             key="full-nav"
-            className="fixed inset-x-0 mx-auto w-full max-w-[1800px] flex items-center justify-between px-6 md:px-12 py-8 top-[1%] z-[100]"
+            className="fixed inset-x-0 mx-auto w-full max-w-[1336px] flex items-center justify-between px-6 md:px-12 py-8 top-[1%] z-[100]"
             initial={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -62,8 +62,8 @@ const Navigation = () => {
                     <Image src="/text-white.png" alt="Rhevez" fill className="object-contain object-left" />
                   </div>
                 </Link>
-                <div className="h-4 w-[1px] bg-white/20 hidden lg:block" />
-                <span className="text-[16px] font-medium text-white/70 hidden lg:block tracking-wide">
+                <div className="h-4 w-[1px] bg-white/20 hidden 2xl:block" />
+                <span className="text-[16px] font-medium text-white/70 hidden 2xl:block whitespace-nowrap tracking-wide">
                   AI <span className="text-[#3275F8]">powered.</span> Human <span className="text-[#00FF66]">focused.</span>
                 </span>
               </div>
@@ -76,7 +76,7 @@ const Navigation = () => {
               </button>
             </div>
 
-            <div className="hidden lg:flex items-center gap-5 text-[13px] tracking-[0.05em] font-semibold uppercase text-white/90">
+            <div className="hidden lg:flex items-center gap-5 whitespace-nowrap text-[13px] tracking-[0.05em] font-semibold uppercase text-white/90">
               <Link href="/our-works" className="hover:text-white transition-colors">WORKS</Link>
               <span className="text-white/20">/</span>
               <Link href="/solutions" className="hover:text-white transition-colors">SOLUTIONS</Link>
@@ -88,7 +88,7 @@ const Navigation = () => {
               <Link href="/about" className="hover:text-white transition-colors">ABOUT</Link>
               <button
                 onClick={() => setContactModalOpen(true)}
-                className="flex items-center gap-2 ml-4 px-5 py-2 rounded-md border border-[#2563eb] bg-[#2563eb] text-white text-[13px] tracking-[0.05em] font-semibold hover:bg-[#2563eb]/80 hover:shadow-[0_0_15px_rgba(50,117,248,0.3)] transition-all"
+                className="flex shrink-0 items-center gap-2 ml-4 whitespace-nowrap px-5 py-2 rounded-md border border-[#2563eb] bg-[#2563eb] text-white text-[13px] tracking-[0.05em] font-semibold hover:bg-[#2563eb]/80 hover:shadow-[0_0_15px_rgba(50,117,248,0.3)] transition-all"
               >
                 Start a project
                 <ArrowUpRight className="w-4 h-4" />
