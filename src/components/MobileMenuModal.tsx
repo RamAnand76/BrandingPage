@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import Link from "next/link";
+import { ContactLinks } from "@/components/ContactLinks";
 import { useContactModal } from "@/context/ContactModalContext";
 
 interface MobileMenuModalProps {
@@ -56,6 +57,8 @@ export const MobileMenuModal = ({ isOpen, setIsOpen }: MobileMenuModalProps) => 
               </div>
             </div>
           </div>
+
+          <ContactLinks className="justify-center px-8 pb-6" />
 
           {/* Bottom Action Area */}
           <div className="p-4 border-t border-white/10 bg-[#0a0a0a] flex flex-col items-center gap-4 pb-8 rounded-t-[20px]">

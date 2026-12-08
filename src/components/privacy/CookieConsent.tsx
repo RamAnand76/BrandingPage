@@ -38,6 +38,8 @@ export const CookieConsent = () => {
 
   const choose = (value: "accepted" | "declined") => {
     localStorage.setItem("cookie-consent", value);
+    // lets <Analytics /> start the tags right away, without a reload
+    window.dispatchEvent(new Event("cookie-consent"));
     setIsVisible(false);
   };
 

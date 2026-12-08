@@ -2,6 +2,7 @@
 
 import { Twitter, Instagram, Linkedin, Github } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ContactLinks } from "@/components/ContactLinks";
 import Link from "next/link";
 import Image from "next/image";
 import { useContactModal } from "@/context/ContactModalContext";
@@ -98,6 +99,7 @@ const Footer = () => {
               </a>
               {/* Add new contact entries here */}
             </div>
+            <ContactLinks className="mt-5" />
           </div>
 
           {/* Column 2: Site Map */}

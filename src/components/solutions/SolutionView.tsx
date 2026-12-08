@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useContactModal } from "@/context/ContactModalContext";
 import type { Solution } from "@/lib/solutions";
+import { ContactLinks } from "@/components/ContactLinks";
 
 const Eyebrow = ({ children, accent }: { children: string; accent?: string }) => (
   <span className="inline-flex items-center text-[13px] text-white/60">
@@ -14,8 +15,8 @@ const Eyebrow = ({ children, accent }: { children: string; accent?: string }) =>
 );
 
 export const SolutionView = ({ solution: s, others }: { solution: Solution; others: Solution[] }) => {
-  const { setContactModalOpen } = useContactModal();
-  const quote = () => setContactModalOpen(true);
+  const { openContactFor } = useContactModal();
+  const quote = () => openContactFor(s.title);
 
   // The audience sentence lights up word by word as it scrolls into view.
   const stRef = useRef<HTMLParagraphElement>(null);
@@ -63,6 +64,7 @@ export const SolutionView = ({ solution: s, others }: { solution: Solution; othe
           >
             Get a quote <ArrowUpRight className="h-4 w-4" />
           </button>
+          <ContactLinks className="mt-4" />
 
           <dl className="mt-14 grid grid-cols-1 gap-y-6 border-t border-white/10 pt-8 text-sm sm:grid-cols-3 sm:gap-x-10">
             <div>

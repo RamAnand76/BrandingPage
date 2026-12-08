@@ -10,6 +10,7 @@ import RouteTransition from "@/components/RouteTransition";
 import Preloader from "@/components/Preloader";
 import { ContactModalProvider } from "@/context/ContactModalContext";
 import { CookieConsent } from "@/components/privacy/CookieConsent";
+import Analytics from "@/components/Analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rhevez.com'),
@@ -168,6 +169,7 @@ export default function RootLayout({
                   <Toaster />
                   <Sonner />
                   <CookieConsent />
+                  <Analytics />
                   <Preloader />
                   <RouteTransition />
                   <PageTransition>{children}</PageTransition>
