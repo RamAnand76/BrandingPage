@@ -159,3 +159,8 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Visitors arriving from an ad skip the intro (class set by an inline script in layout.tsx). */
+.ad-visit [data-preloader] {
+  display: none;
+}

@@ -13,6 +13,9 @@ const MIN_MS = 2900;
 const MAX_MS = 7000;
 
 /** One-time-per-session intro: the Rhevez mark appears inside a glass droplet, then the site fades in. */
+// Same test as the inline script in layout.tsx, which hides the overlay before React loads.
+const AD_VISIT = /[?&](gclid|fbclid|utm_[a-z]+)=/;
+
 export default function Preloader() {
   // Rendered on the server too, so the page never flashes before the overlay appears.
   const [show, setShow] = useState(true);
@@ -24,7 +27,8 @@ export default function Preloader() {
     } catch {
       /* storage blocked: just play it */
     }
-    if (seen) {
+    // Visitors from an ad go straight to the page; the intro would cost them seconds on a first visit.
+    if (seen || AD_VISIT.test(window.location.search)) {
       setShow(false);
       return;
     }
@@ -63,6 +67,7 @@ export default function Preloader() {
       {show && (
         <motion.div
           key="preloader"
+          data-preloader
           role="status"
           aria-label="Loading Rhevez"
           className="fixed inset-0 z-[300] bg-black"

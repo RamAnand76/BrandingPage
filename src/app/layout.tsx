@@ -154,8 +154,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        {/* Ad clicks skip the intro: mark the page before first paint so the server-rendered overlay never shows. */}
+        <script dangerouslySetInnerHTML={{ __html: "if(/[?&](gclid|fbclid|utm_[a-z]+)=/.test(location.search))document.documentElement.classList.add('ad-visit')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
