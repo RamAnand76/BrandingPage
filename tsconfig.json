@@ -28,6 +28,7 @@
     ],
     "strict": false,
     "noEmit": true,
+    "target": "ES2017",
     "incremental": true,
     "module": "esnext",
     "esModuleInterop": true,
