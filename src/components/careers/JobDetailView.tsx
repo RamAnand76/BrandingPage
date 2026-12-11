@@ -162,9 +162,9 @@ export const JobDetailView = ({ job }: JobDetailViewProps) => {
                       />
                       <label
                         htmlFor="resume-file"
-                        className="w-full flex items-center justify-between bg-white/[0.02] border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-400 hover:text-white cursor-pointer hover:border-white/20 transition-all"
+                        className="w-full flex items-center justify-between gap-3 bg-white/[0.02] border border-white/10 rounded-xl px-4 py-3 text-sm text-neutral-400 hover:text-white cursor-pointer hover:border-white/20 transition-all"
                       >
-                        <span className="truncate max-w-[200px]">
+                        <span className={`min-w-0 flex-1 ${fileName ? "truncate" : "leading-snug"}`}>
                           {fileName ? fileName : "Upload Resume (PDF, DOCX)"}
                         </span>
                         <Paperclip className="w-4 h-4 text-neutral-400 hover:text-[#3275F8] shrink-0" />

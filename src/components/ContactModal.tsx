@@ -13,12 +13,13 @@ import { motion } from "framer-motion";
 interface ContactModalProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
+  service?: string;
 }
 
-export function ContactModal({ isOpen, onOpenChange }: ContactModalProps) {
+export function ContactModal({ isOpen, onOpenChange, service }: ContactModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] p-0 bg-[#060606]/95 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(50,117,248,0.15)] rounded-lg overflow-hidden">
+      <DialogContent className="sm:max-w-[500px] max-h-[92vh] overflow-y-auto p-0 bg-[#060606]/95 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(50,117,248,0.15)] rounded-lg overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -36,7 +37,7 @@ export function ContactModal({ isOpen, onOpenChange }: ContactModalProps) {
             </DialogDescription>
           </DialogHeader>
           <div className="p-8 pt-4">
-            <ContactForm onSuccess={() => onOpenChange(false)} />
+            <ContactForm key={service ?? ""} service={service} onSuccess={() => onOpenChange(false)} />
           </div>
         </motion.div>
       </DialogContent>

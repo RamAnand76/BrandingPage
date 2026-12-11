@@ -17,13 +17,13 @@ const allFaqs = [
     num: "02",
     category: "General",
     question: "What is your typical project timeline?",
-    answer: "Depending on scope, custom MVP projects take between 4 to 8 weeks. Enterprise software or complex integrations typically span 8 to 16 weeks. We work in highly transparent 2-week agile sprints, providing live staging site updates so you can test features in real-time."
+    answer: "Depending on scope, custom MVP projects take between 4 to 8 weeks. Enterprise software or complex integrations typically span 8 to 16 weeks. We work in 2-week sprints, providing live staging site updates so you can test features in real-time."
   },
   {
     num: "03",
     category: "General",
     question: "How do we get started with your team?",
-    answer: "Getting started is simple. Contact us to schedule a discovery call, after which we will provide a detailed scope of work, technical architecture plan, and cost estimations. Once agreed, we immediately begin sprint kickoff."
+    answer: "Contact us to schedule a discovery call, after which we will provide a detailed scope of work, technical architecture plan, and cost estimations. Once agreed, we immediately begin sprint kickoff."
   },
   {
     num: "04",
@@ -47,7 +47,7 @@ const allFaqs = [
     num: "07",
     category: "Integrations",
     question: "Can you integrate with our existing CRM or ERP?",
-    answer: "Absolutely. We have extensive experience building secure API layers and webhooks to integrate seamlessly with existing enterprise systems like Salesforce, HubSpot, SAP, and custom legacy databases."
+    answer: "We have extensive experience building secure API layers and webhooks to integrate seamlessly with existing enterprise systems like Salesforce, HubSpot, SAP, and custom legacy databases."
   },
   {
     num: "08",
@@ -59,7 +59,7 @@ const allFaqs = [
     num: "09",
     category: "Support",
     question: "Do you provide post-launch support and model updates?",
-    answer: "Yes. Support packages cover server maintenance, security updates, feature additions, and prompt fine-tuning as LLM models upgrade, ensuring your AI systems remain state-of-the-art without hallucination regressions."
+    answer: "Yes. Support packages cover server maintenance, security updates, feature additions, and prompt fine-tuning as LLM models upgrade, so your AI features keep working as the underlying models change."
   }
 ];
 
@@ -97,7 +97,7 @@ export const FaqSection = () => {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl lg:text-[44px] font-medium tracking-tight text-white mb-4"
           >
-            Frequently Asked Questions
+            Frequently Asked <span className="accent-text">Questions</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
@@ -106,8 +106,7 @@ export const FaqSection = () => {
             transition={{ delay: 0.1 }}
             className="text-neutral-400 text-base md:text-lg font-light"
           >
-            Everything you need to know.
-          </motion.p>
+                      </motion.p>
         </div>
 
         {/* Search Bar */}
@@ -147,7 +146,7 @@ export const FaqSection = () => {
                 }}
                 className={`px-5 py-2 rounded-full whitespace-nowrap text-sm font-medium transition-all duration-300 ${
                   isActive 
-                    ? 'bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.1)]' 
+                    ? 'bg-[#2563eb] text-white border border-[#2563eb] shadow-[0_0_20px_rgba(37,99,235,0.45)]' 
                     : 'bg-transparent text-neutral-400 border border-white/10 hover:text-white hover:border-white/30 hover:bg-white/[0.02]'
                 }`}
               >
@@ -178,7 +177,7 @@ export const FaqSection = () => {
                       className="w-full flex items-center justify-between text-left p-5 md:p-6 gap-4"
                     >
                       <div className="flex items-center gap-5 md:gap-8 flex-1 pr-4">
-                        <span className="text-neutral-600 text-sm md:text-base shrink-0 select-none">
+                        <span className="text-neutral-400 text-sm md:text-base shrink-0 select-none">
                           {faq.num}
                         </span>
                         <span className={`text-base md:text-lg font-medium transition-colors duration-300 ${isOpen ? "text-white" : "text-white/80"}`}>
@@ -188,7 +187,7 @@ export const FaqSection = () => {
                       
                       <div className={`shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
                         isOpen 
-                          ? "border-white/20 bg-white/10 text-white" 
+                          ? "border-[#3b82f6]/40 bg-[#2563eb]/15 text-[#93c5fd]" 
                           : "border-white/10 bg-transparent text-neutral-400"
                       }`}>
                         {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -232,17 +231,17 @@ export const FaqSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="mt-12 p-6 md:p-8 bg-white/[0.02] border border-white/10 rounded-[1.5rem] flex flex-col sm:flex-row justify-between items-center gap-6"
+          className="mt-12 p-6 md:p-8 bg-gradient-to-r from-[#2563eb]/[0.14] via-[#6366f1]/[0.06] to-transparent border border-[#3b82f6]/25 rounded-[1.5rem] flex flex-col sm:flex-row justify-between items-center gap-6"
         >
           <div className="text-center sm:text-left">
-            <h4 className="text-white font-medium text-lg mb-1 tracking-tight">Still have questions?</h4>
-            <p className="text-neutral-400 text-sm md:text-base font-light">We&apos;re here to help.</p>
+            <h3 className="text-white font-medium text-lg mb-1 tracking-tight">Still have questions?</h3>
+            <p className="text-neutral-400 text-sm md:text-base font-light">Tell us what you&apos;re building and we&apos;ll scope it with you.</p>
           </div>
           <Link 
             href="#contact" 
             className="w-full sm:w-auto px-7 py-3 bg-white text-black rounded-full font-medium text-sm flex items-center justify-center gap-2 hover:bg-neutral-200 transition-all duration-300 hover:scale-105"
           >
-            Contact Support <ArrowRight className="w-4 h-4" />
+            Start a project <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
 

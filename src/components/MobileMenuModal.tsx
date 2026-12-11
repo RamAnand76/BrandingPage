@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import Link from "next/link";
+import { ContactLinks } from "@/components/ContactLinks";
 import { useContactModal } from "@/context/ContactModalContext";
 
 interface MobileMenuModalProps {
@@ -21,7 +22,7 @@ export const MobileMenuModal = ({ isOpen, setIsOpen }: MobileMenuModalProps) => 
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: "100%" }}
           transition={{ type: "spring", damping: 25, stiffness: 200 }}
-          className="fixed inset-x-0 bottom-0 z-[200] h-auto max-h-[85vh] bg-[#111111] rounded-t-[20px] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col md:hidden border-t border-white/10"
+          className="fixed inset-x-0 bottom-0 z-[200] h-auto max-h-[85vh] bg-[#111111] rounded-t-[20px] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col lg:hidden border-t border-white/10"
         >
           <div className="p-8 overflow-y-auto">
             <div className="grid grid-cols-2 gap-8">
@@ -31,9 +32,10 @@ export const MobileMenuModal = ({ isOpen, setIsOpen }: MobileMenuModalProps) => 
                 <nav className="flex flex-col gap-4">
                   <Link href="/" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">Home</Link>
                   <Link href="/our-works" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">Works</Link>
+                  <Link href="/solutions" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">Solutions</Link>
+                  <Link href="/case-studies" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">Case Studies</Link>
+                  <Link href="/#features" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">Services</Link>
                   <Link href="/about" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">About</Link>
-                  <Link href="/blog" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">Blog</Link>
-                  <Link href="/contact" onClick={() => setIsOpen(false)} className="text-xl font-medium text-white hover:text-[#3275F8] transition-colors">Contact</Link>
                 </nav>
               </div>
 
@@ -55,6 +57,8 @@ export const MobileMenuModal = ({ isOpen, setIsOpen }: MobileMenuModalProps) => 
               </div>
             </div>
           </div>
+
+          <ContactLinks className="justify-center px-8 pb-6" />
 
           {/* Bottom Action Area */}
           <div className="p-4 border-t border-white/10 bg-[#0a0a0a] flex flex-col items-center gap-4 pb-8 rounded-t-[20px]">

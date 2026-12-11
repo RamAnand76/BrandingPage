@@ -108,7 +108,7 @@ export default function CareersPage() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-tight text-white select-none leading-none"
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-[-0.045em] text-white select-none leading-none"
           >
             Join Our Team
           </motion.h1>
@@ -127,7 +127,7 @@ export default function CareersPage() {
         <motion.section variants={itemVariants} className="text-center mb-24 max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 tracking-tight">What we do</h2>
           <p className="text-neutral-400 text-base md:text-lg font-light leading-relaxed">
-            We build state-of-the-art software systems, agentic AI engines, and premium brand identities.
+            We build software, AI agents and brand identities.
             We make scaling simple. Our team builds customized frameworks and interfaces that enable
             enterprises to communicate seamlessly, optimize operations, and unlock scalable growth.
           </p>
@@ -135,11 +135,10 @@ export default function CareersPage() {
 
         {/* Why We Do It */}
         <motion.section variants={itemVariants} className="text-center mb-28 max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 tracking-tight">Why we do it</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium text-white mb-6 tracking-tight">Why we <span className="accent-text">do it</span></h2>
           <p className="text-neutral-400 text-base md:text-lg font-light leading-relaxed">
             We want to see businesses expand their limits and scale to millions of users.
-            Monolithic software doesn&apos;t keep pace with shifting markets. We craft design-driven,
-            luxurious digital solutions that are easy to maintain, highly performant, and delightful to experience.
+            Software that is hard to change holds them back, so we design and build products that are fast and easy to maintain.
           </p>
         </motion.section>
 
@@ -148,7 +147,7 @@ export default function CareersPage() {
         {/* Open Positions Filter & Accordion */}
         <motion.section variants={itemVariants} className="mb-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white">Open Positions</h2>
+            <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white">Open <span className="accent-text">Positions</span></h2>
             
             <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
               {/* Search Bar */}
@@ -273,10 +272,10 @@ export default function CareersPage() {
                         {pos.title}
                       </span>
                       <div className="flex gap-2">
-                        <span className="text-xs text-neutral-400 font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.02]">
+                        <span className="text-[13px] text-[#67e8f9]">
                           {pos.location}
                         </span>
-                        <span className="text-xs text-neutral-400 font-normal tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.02]">
+                        <span className="text-[13px] text-[#a5b4fc]">
                           {pos.experience}
                         </span>
                       </div>

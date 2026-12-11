@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
-@import url('https://fonts.geist-ui.dev/font.css');
 
 @tailwind base;
 @tailwind components;
@@ -52,9 +51,26 @@
     pointer-events: none;
   }
 
+  :root {
+    --page-zoom: 1;
+  }
+
+  /* Looping ambient motion stops for visitors who ask for less motion. Scroll-driven effects are
+     kept on purpose; they only move while the visitor scrolls. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .animate-gradient,
+    .animate-rainbow,
+    .animate-border-beam,
+    .animate-move {
+      animation: none !important;
+    }
+  }
+
   @media (min-width: 1024px) {
-    html {
+    :root {
       zoom: 0.75;
+      --page-zoom: 0.75;
     }
   }
 }
@@ -132,4 +148,19 @@
     scrollbar-width: none;
     /* Firefox */
   }
+}
+/* Brand colour accents: blue, cyan and indigo. Use on key words and highlights so pages are not only black and white. */
+.accent-text {
+  color: #7ab0ff;
+}
+.accent-text-indigo {
+  background-image: linear-gradient(90deg, #818cf8, #60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visitors arriving from an ad skip the intro (class set by an inline script in layout.tsx). */
+.ad-visit [data-preloader] {
+  display: none;
 }

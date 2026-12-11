@@ -18,6 +18,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { getLeadSource, LEAD_SENT_KEY } from "@/lib/track";
+import { solutions } from "@/lib/solutions";
 import { SuccessAnimation } from "./SuccessAnimation";
 import { toast } from "@/components/ui/use-toast";
 
@@ -31,13 +34,50 @@ const formSchema = z.object({
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
+  service: z.string().optional(),
+  budget: z.string().optional(),
+  timeline: z.string().optional(),
 });
+
+// Solutions first (what ads point to), then the services from the home page's service list.
+const SERVICE_OPTIONS = [
+  ...solutions.map((s) => s.title),
+  "Web & Mobile",
+  "AI & Automation",
+  "Cybersecurity",
+  "Product Engineering",
+  "Graphic Design",
+  "Motion Graphics",
+  "NextGen Commercials",
+  "Something else",
+];
+const BUDGETS_INR = ["Under ₹1L", "₹1–3L", "₹3–8L", "₹8L+", "Not sure yet"];
+const BUDGETS_USD = ["Under $2k", "$2–5k", "$5–15k", "$15k+", "Not sure yet"];
+const TIMELINES = ["As soon as possible", "1–3 months", "3+ months", "Just exploring"];
+
+const inIndia = () => {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return tz === "Asia/Kolkata" || tz === "Asia/Calcutta" || navigator.language.endsWith("-IN");
+  } catch {
+    return false;
+  }
+};
+
+const fieldClass =
+  "bg-black/40 border border-white/10 text-white placeholder:text-white/20 focus:border-[#3275F8]/50 focus:ring-[#3275F8]/50 rounded-md";
+const selectClass = `w-full h-11 px-3 text-sm ${fieldClass} focus:outline-none focus:ring-1`;
 
 export function ContactForm({
   onSuccess,
+  service,
 }: {
   onSuccess?: () => void;
+  /** Pre-selected service, e.g. from a Solutions "Get a quote" button */
+  service?: string;
 }) {
+  const router = useRouter();
+  const [budgets] = useState(() => (inIndia() ? BUDGETS_INR : BUDGETS_USD));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -47,6 +87,9 @@ export function ContactForm({
       name: "",
       email: "",
       message: "",
+      service: service ?? "",
+      budget: "",
+      timeline: "",
     },
   });
 
@@ -60,7 +103,9 @@ export function ContactForm({
           'Accept': 'application/json',
         },
         body: JSON.stringify({
+          subject: `New lead: ${values.service || "General enquiry"}`,
           ...values,
+          ...getLeadSource(),
           access_key: "f87b9d51-a7d7-4517-ad85-10aa3e61da99",
         }),
       });
@@ -72,11 +117,17 @@ export function ContactForm({
       }
 
       setIsSubmitted(true);
-      
+      try {
+        sessionStorage.setItem(LEAD_SENT_KEY, JSON.stringify({ service: values.service || "", budget: values.budget || "" }));
+      } catch {
+        /* conversion just won't be counted */
+      }
+
       setTimeout(() => {
         if (onSuccess) {
           onSuccess();
         }
+        router.push("/thank-you");
         // Reset form and submitted state after modal closes
         setTimeout(() => {
           form.reset();
@@ -152,7 +203,38 @@ export function ContactForm({
           />
         </motion.div>
 
-        <motion.div custom={2} initial="hidden" animate="visible" variants={fieldVariants}>
+        <motion.div custom={2} initial="hidden" animate="visible" variants={fieldVariants} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {(
+            [
+              ["service", "Service", SERVICE_OPTIONS],
+              ["budget", "Budget", budgets],
+              ["timeline", "Timeline", TIMELINES],
+            ] as const
+          ).map(([name, label, options]) => (
+            <FormField
+              key={name}
+              control={form.control}
+              name={name}
+              render={({ field }) => (
+                <FormItem className={name === "service" ? "sm:col-span-2" : undefined}>
+                  <FormLabel className="text-xs md:text-sm uppercase tracking-wider text-white/70">{label}</FormLabel>
+                  <FormControl>
+                    <select {...field} className={selectClass}>
+                      <option value="">Choose</option>
+                      {options.map((o) => (
+                        <option key={o} value={o} className="bg-[#0b0b0f]">
+                          {o}
+                        </option>
+                      ))}
+                    </select>
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+          ))}
+        </motion.div>
+
+        <motion.div custom={3} initial="hidden" animate="visible" variants={fieldVariants}>
           <FormField
             control={form.control}
             name="message"
@@ -172,7 +254,7 @@ export function ContactForm({
           />
         </motion.div>
 
-        <motion.div custom={3} initial="hidden" animate="visible" variants={fieldVariants}>
+        <motion.div custom={4} initial="hidden" animate="visible" variants={fieldVariants}>
           <Button type="submit" disabled={isSubmitting} className="w-full py-5 rounded-md bg-[#3275F8] text-white font-semibold uppercase tracking-[0.12em] text-sm md:text-base hover:bg-[#3275F8]/85 hover:shadow-[0_0_15px_rgba(50,117,248,0.3)] transition-all">
             {isSubmitting ? (
               <>

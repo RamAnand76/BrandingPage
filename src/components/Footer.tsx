@@ -2,6 +2,7 @@
 
 import { Twitter, Instagram, Linkedin, Github } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ContactLinks } from "@/components/ContactLinks";
 import Link from "next/link";
 import Image from "next/image";
 import { useContactModal } from "@/context/ContactModalContext";
@@ -50,19 +51,19 @@ const Footer = () => {
               }}
             />
 
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-medium text-white tracking-tight relative z-10 mb-5 max-w-[750px] leading-[1.15] md:leading-[1.12]">
-              Ready to take your product<br />to the next level?
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-[-0.035em] relative z-10 mb-5 max-w-[750px] leading-[1.15] md:leading-[1.12]">
+              Tell us what<br />you&apos;re building.
             </h2>
 
             <p className="text-neutral-400 text-sm md:text-base font-light mb-10 max-w-[500px] relative z-10 tracking-wide">
-              Get in touch and start building with confidence today.
+              After a short call, we send a scope and a cost estimate.
             </p>
 
             <button
               onClick={() => setContactModalOpen(true)}
               className="relative z-10 bg-white hover:bg-neutral-100 text-black rounded-full px-9 py-4 font-semibold text-sm transition-all duration-300 hover:scale-[1.03] shadow-[0_4px_20px_rgba(255,255,255,0.15)]"
             >
-              Build Your Project
+              Start a project
             </button>
           </div>
         </div>
@@ -81,7 +82,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-neutral-400 text-sm leading-relaxed max-w-[310px] mb-6">
-              Empowering businesses with custom software development and luxury branding.
+              We engineer AI-powered digital products for ambitious businesses.
             </p>
             <div className="flex flex-col space-y-3">
               <a href="tel:+917012445960" className="text-neutral-300 hover:text-white transition-colors text-sm font-light flex items-center gap-2">
@@ -98,11 +99,12 @@ const Footer = () => {
               </a>
               {/* Add new contact entries here */}
             </div>
+            <ContactLinks className="mt-5" />
           </div>
 
           {/* Column 2: Site Map */}
           <div className="flex flex-col">
-            <h4 className="text-neutral-400 uppercase text-xs font-semibold mb-6 tracking-widest">SITE MAP</h4>
+            <h3 className="text-neutral-400 uppercase text-xs font-semibold mb-6 tracking-widest">SITE MAP</h3>
             <ul className="space-y-4 flex flex-col">
               <li><Link href="/#faq" className="text-neutral-300 hover:text-white transition-colors text-sm font-light">FAQs</Link></li>
               <li>
@@ -115,12 +117,14 @@ const Footer = () => {
               </li>
               <li><Link href="/#features" className="text-neutral-300 hover:text-white transition-colors text-sm font-light">Services</Link></li>
               <li><Link href="/our-works" className="text-neutral-300 hover:text-white transition-colors text-sm font-light">Works</Link></li>
+              <li><Link href="/solutions" className="text-neutral-300 hover:text-white transition-colors text-sm font-light">Solutions</Link></li>
+              <li><Link href="/case-studies" className="text-neutral-300 hover:text-white transition-colors text-sm font-light">Case Studies</Link></li>
             </ul>
           </div>
 
           {/* Column 3: Resources */}
           <div className="flex flex-col">
-            <h4 className="text-neutral-400 uppercase text-xs font-semibold mb-6 tracking-widest">RESOURCES</h4>
+            <h3 className="text-neutral-400 uppercase text-xs font-semibold mb-6 tracking-widest">RESOURCES</h3>
             <ul className="space-y-4 flex flex-col">
               <li><Link href="/terms-of-service" className="text-neutral-300 hover:text-white transition-colors text-sm font-light">Terms of use</Link></li>
               <li><Link href="/privacy-policy" className="text-neutral-300 hover:text-white transition-colors text-sm font-light">Privacy Policy</Link></li>
@@ -130,19 +134,19 @@ const Footer = () => {
 
           {/* Column 4: Join Us & Newsletter */}
           <div className="flex flex-col">
-            <h4 className="text-neutral-400 uppercase text-xs font-semibold mb-6 tracking-widest">JOIN US</h4>
+            <h3 className="text-neutral-400 uppercase text-xs font-semibold mb-6 tracking-widest">FOLLOW US</h3>
 
             {/* Social Icons */}
             <div className="flex items-center gap-3 mb-6">
-              <a href="https://x.com/Rhevez_LLP" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all">
+              <a href="https://x.com/Rhevez_LLP" aria-label="Rhevez on X" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
               </a>
-              <a href="https://www.instagram.com/rhevez_llp" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all">
+              <a href="https://www.instagram.com/rhevez_llp" aria-label="Rhevez on Instagram" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="https://www.linkedin.com/company/rhevez/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all">
+              <a href="https://www.linkedin.com/company/rhevez/" aria-label="Rhevez on LinkedIn" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all">
                 <Linkedin className="w-4 h-4 fill-current" />
               </a>
               {/* <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center text-neutral-300 hover:text-white hover:border-white/30 hover:bg-white/10 transition-all">
@@ -150,20 +154,6 @@ const Footer = () => {
               </a> */}
             </div>
 
-            {/* Email Form */}
-            <form onSubmit={(e) => e.preventDefault()} className="relative flex items-center bg-[#050505] border border-white/15 rounded-full p-1.5 w-full max-w-[340px]">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="bg-transparent pl-4 pr-28 py-2 text-sm text-white placeholder:text-neutral-500 focus:outline-none w-full"
-              />
-              <button
-                type="submit"
-                className="absolute right-1.5 bg-white hover:bg-neutral-200 text-black text-xs font-semibold px-5 py-2.5 rounded-full transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
           </div>
 
         </div>
