@@ -28,35 +28,17 @@ const allFaqs = [
   {
     num: "04",
     category: "Pricing",
-    question: "How do you optimize LLM API costs for production apps?",
-    answer: "We employ advanced engineering practices to keep model costs sustainable. This includes: (1) Semantic Caching to serve repeated queries without hit costs, (2) Intelligent Model Routing to direct simple requests to lighter models (e.g. GPT-4o-mini, Claude Haiku) and reserve advanced models for complex tasks, and (3) Prompt Compression to reduce token overhead."
-  },
-  {
-    num: "05",
-    category: "Pricing",
     question: "Do you offer SLA-backed monthly retainers?",
     answer: "Yes, we offer flexible SLA-backed monthly retainers tailored to your operational needs. These retainers cover server maintenance, security updates, minor feature additions, and continuous model prompt fine-tuning."
   },
   {
-    num: "06",
+    num: "05",
     category: "Integrations",
     question: "What tech stacks do you specialize in?",
     answer: "We specialize in modern, highly scalable technologies. Our core stack includes Next.js, React, Node.js, Python (FastAPI/Django), PostgreSQL, Redis, Docker, and various vector databases like Pinecone, pgvector, or Qdrant for AI applications."
   },
   {
-    num: "07",
-    category: "Integrations",
-    question: "Can you integrate with our existing CRM or ERP?",
-    answer: "We have extensive experience building secure API layers and webhooks to integrate seamlessly with existing enterprise systems like Salesforce, HubSpot, SAP, and custom legacy databases."
-  },
-  {
-    num: "08",
-    category: "Support",
-    question: "How can we report bugs or request emergency fixes?",
-    answer: "Clients on our support retainer gain access to a dedicated Slack channel and private ticketing dashboard. Critical production issues are addressed within a guaranteed SLA window, typically under 2 hours."
-  },
-  {
-    num: "09",
+    num: "06",
     category: "Support",
     question: "Do you provide post-launch support and model updates?",
     answer: "Yes. Support packages cover server maintenance, security updates, feature additions, and prompt fine-tuning as LLM models upgrade, so your AI features keep working as the underlying models change."

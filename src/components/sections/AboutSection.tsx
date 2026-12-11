@@ -8,7 +8,7 @@ import { AiStreamingText } from "@/components/ui/streaming-text";
 const MISSION = [
   { title: "Premium digital systems" },
   { title: "Bespoke AI agents" },
-  { title: "Identity frameworks that accelerate valuation" },
+  { title: "Brand identity systems" },
 ];
 
 const VISION_LEAD = "To define the gold standard of product execution";

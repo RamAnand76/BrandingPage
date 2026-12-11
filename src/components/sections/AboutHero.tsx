@@ -16,11 +16,6 @@ const VALUES = [
   { t: "Direct partnership", d: "You talk directly to the people building your product." },
   { t: "Built to scale", d: "Digital products made to command attention and grow with you." },
 ];
-const STATS = [
-  { n: 10, suffix: "+", label: "Projects completed" },
-  { n: 3, suffix: "+", label: "Satisfied clients" },
-  { n: 7, suffix: "", label: "Services, concept to launch" },
-];
 
 const Eyebrow = ({ children }: { children: string }) => (
   <span className="inline-flex items-center text-[13px] text-white/60">
@@ -111,7 +106,7 @@ export const AboutHero = () => {
             transition={{ duration: 1, delay: 0.7 }}
             className="mt-7 max-w-[46ch] text-base md:text-lg leading-relaxed text-white/70"
           >
-            Most agencies sell hours; we deliver market dominance. Premium engineering and world-class design, under one roof.
+            Premium engineering and world-class design, under one roof.
           </motion.p>
           </div>
         </header>
@@ -174,32 +169,6 @@ export const AboutHero = () => {
             ))}
           </div>
 
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-[20px] border border-white/10">
-            {STATS.map((s, i) => (
-              <div
-                key={s.label}
-                className={`flex flex-col justify-end min-h-[190px] md:min-h-[230px] p-7 md:p-9 ${
-                  i ? "border-t sm:border-t-0 sm:border-l border-white/10" : ""
-                }`}
-              >
-                <div>
-                  <div className="text-[clamp(56px,6.4vw,96px)] font-extrabold tracking-[-0.05em] leading-none text-white">
-                    {s.n}
-                    {s.suffix}
-                  </div>
-                  <motion.span
-                    aria-hidden
-                    className="mt-4 block h-px w-12 origin-left bg-[#7ab0ff]"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                  <span className="mt-3 block min-h-[3rem] text-[15px] leading-snug text-white/60">{s.label}</span>
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
       </div>
     </div>
