@@ -157,18 +157,15 @@ export const ExpertServices = () => {
                   aria-expanded={isOpen}
                   aria-controls={`service-${s.id}`}
                   onClick={() => setOpen((p) => (p === s.id ? null : s.id))}
-                  className="relative z-10 w-full text-left py-7 md:py-10 grid grid-cols-[auto_1fr_auto] md:grid-cols-[64px_minmax(260px,0.95fr)_1.05fr_auto] items-baseline gap-x-4 md:gap-x-8 gap-y-2"
+                  className="relative z-10 w-full text-left py-7 md:py-10 grid grid-cols-[1fr_auto] md:grid-cols-[minmax(260px,0.95fr)_1.05fr_auto] items-baseline gap-x-4 md:gap-x-8 gap-y-2"
                 >
-                  <span className="text-xs md:text-sm tracking-[0.18em] transition-colors" style={{ color: on ? s.accent : "rgba(255,255,255,0.4)" }}>
-                    {s.id}
-                  </span>
                   <h3 className="text-[26px] md:text-[40px] leading-[1.05] font-extrabold tracking-tight text-white">{s.title}</h3>
-                  <p className="col-start-2 md:col-start-3 col-span-2 md:col-span-1 text-[15px] md:text-lg text-white/60 md:text-right font-light">
+                  <p className="col-start-1 md:col-start-2 col-span-2 md:col-span-1 text-[15px] md:text-lg text-white/60 md:text-right font-light">
                     {s.hook}
                   </p>
                   <span
                     className={cn(
-                      "col-start-3 md:col-start-4 row-start-1 self-center w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/20 flex items-center justify-center text-white/80 transition-all duration-500",
+                      "col-start-2 md:col-start-3 row-start-1 self-center w-9 h-9 md:w-11 md:h-11 rounded-full border border-white/20 flex items-center justify-center text-white/80 transition-all duration-500",
                       isOpen && "rotate-45"
                     )}
                     style={on ? { borderColor: s.accent, color: s.accent } : undefined}
@@ -187,7 +184,7 @@ export const ExpertServices = () => {
                       transition={{ duration: 0.55, ease: [0.32, 0.72, 0, 1] }}
                       className="relative z-10 overflow-hidden"
                     >
-                      <div className="pb-9 md:pb-12 md:pl-[96px] flex flex-col gap-6 max-w-3xl">
+                      <div className="pb-9 md:pb-12 flex flex-col gap-6 max-w-3xl">
                         <p className="text-neutral-200 text-base md:text-xl font-light leading-relaxed">{s.description}</p>
                         <ul className="flex flex-wrap gap-2">
                           {s.tags.map((t) => (

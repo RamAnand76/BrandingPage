@@ -68,17 +68,11 @@ const WorksSection = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="flex-1"
             >
-              <h3 className="text-lg md:text-xl font-semibold text-white/95 uppercase tracking-wide">
-                Our Work That Tells Stories
+              <h3 className="text-lg md:text-xl font-semibold text-white/95">
+                Projects we&apos;ve built and shipped
               </h3>
             </motion.div>
 
-            {/* Tiny spacer plus elements */}
-            <div className="hidden lg:flex gap-16 text-neutral-600 font-light text-base select-none flex-1 justify-center">
-              <span>+</span>
-              <span>+</span>
-              <span>+</span>
-            </div>
 
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -87,7 +81,7 @@ const WorksSection = () => {
               className="flex-1 flex justify-start md:justify-end"
             >
               <p className="text-xs md:text-sm text-neutral-400 font-light max-w-[260px] md:text-right leading-relaxed">
-                A showcase of projects crafted with strategy, creativity, trend and precision.
+                Websites, apps, AI and brand work for real clients.
               </p>
             </motion.div>
           </div>

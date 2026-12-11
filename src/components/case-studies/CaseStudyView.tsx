@@ -204,7 +204,7 @@ export const CaseStudyView = ({ study, next }: { study: CaseStudy; next: CaseStu
                 );
               })}
               <span className="absolute left-4 bottom-4 text-[10px] tracking-[0.24em] uppercase text-white/70">
-                {chapters[active]?.n} · {chapters[active]?.label}
+                {chapters[active]?.label}
               </span>
             </div>
           </div>
@@ -226,7 +226,7 @@ export const CaseStudyView = ({ study, next }: { study: CaseStudy; next: CaseStu
               className={`min-h-[78vh] md:min-h-screen flex flex-col justify-center max-w-[48ch] transition-opacity duration-500 ${active === i ? "opacity-100" : "opacity-35"}`}
             >
               <span className="text-[11px] tracking-[0.16em] uppercase text-[#3b82f6]">
-                {c.n} / {c.label}
+                {c.label}
               </span>
               <h2 className="mt-4 text-[clamp(34px,4.6vw,64px)] leading-[1.02] font-extrabold tracking-[-0.03em]">{c.title}</h2>
               <p className="mt-5 text-base md:text-lg font-light text-white/75 leading-relaxed">{c.body}</p>

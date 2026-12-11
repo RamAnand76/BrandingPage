@@ -156,13 +156,6 @@ export const ProcessSection = () => {
                   transition={{ duration: 0.55, ease: EASE }}
                   className="relative w-full"
                 >
-                  {/* Ghost numeral */}
-                  <span
-                    aria-hidden
-                    className="absolute right-0 top-1/2 -translate-y-1/2 -z-0 select-none pointer-events-none text-[clamp(340px,100vw,420px)] md:text-[clamp(150px,30vw,440px)] leading-none font-extrabold tracking-tighter text-white/[0.055] -right-4 md:right-0"
-                  >
-                    {step.num}
-                  </span>
                   <h3 className="relative text-[clamp(48px,15.5vw,62px)] md:text-[clamp(34px,6.6vw,104px)] leading-[0.98] tracking-[-0.035em] font-extrabold text-white">
                     {step.title.split(" & ")[0]}
                     {step.title.includes(" & ") && (

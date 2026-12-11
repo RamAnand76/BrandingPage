@@ -2,7 +2,7 @@
 export const works = [
   {
     title: "Sleazy",
-    description: "Slick shoes for everyday lifestyle. Sleazy designs slick everyday kicks with street-ready polish and all-day comfort. Zero dull pairs. Walk louder.",
+    description: "Brand identity and e-commerce storefront for a streetwear footwear label.",
     image: "/lovable-uploads/Sleazy.png",
     alt: "Branding and Web Design for Sleazy",
     tags: ["Branding", "Web Design", "E-Commerce"],
@@ -18,7 +18,7 @@ export const works = [
   },
   {
     title: "Interactive Code Editor Component",
-    description: "A professional-grade React software solution replicating advanced code editing environments.",
+    description: "A reusable code editor component for the web, built in React and TypeScript.",
     image: "/lovable-uploads/Code-editor compoennet-2.png",
     alt: "Custom React Software Development - Code Editor",
     tags: ["React", "Web", "TypeScript"],
@@ -26,7 +26,7 @@ export const works = [
   },
   {
     title: "ScriptForge AI Platform",
-    description: "A complex AI-driven software development project for the entertainment industry.",
+    description: "An AI platform for the entertainment industry, built on Next.js and Supabase.",
     image: "/lovable-uploads/script-forge.png",
     alt: "AI Software Development Services - ScriptForge",
     tags: ["Next.JS", "AI Development", "Supabase"],
@@ -34,7 +34,7 @@ export const works = [
   },
   {
     title: "Enterprise Laundry Backend",
-    description: "A sophisticated multi-tenant software architecture for large-scale operations.",
+    description: "A multi-tenant backend for laundry operations, built with Python and PostgreSQL.",
     image: "/lovable-uploads/laundry.png",
     alt: "Enterprise Software Solution - Backend Dashboard",
     tags: ["Backend", "Python", "PostgreSQL"],
@@ -42,7 +42,7 @@ export const works = [
   },
   {
     title: "SMB Billing & Invoicing App",
-    description: "A mobile-first custom software development for small businesses.",
+    description: "A billing and invoicing app for small businesses, built with Flutter and Go.",
     image: "/lovable-uploads/billin-software.png",
     alt: "Mobile App Development Services - Billing Software",
     tags: ["Mobile App", "Go", "Flutter"],
