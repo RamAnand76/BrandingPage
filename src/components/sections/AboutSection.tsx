@@ -6,13 +6,13 @@ import { Feature } from "@/components/ui/feature-with-advantages";
 import { AiStreamingText } from "@/components/ui/streaming-text";
 
 const MISSION = [
-  { title: "Premium digital systems" },
-  { title: "Bespoke AI agents" },
+  { title: "Websites and apps built to last" },
+  { title: "AI assistants for real tasks" },
   { title: "Brand identity systems" },
 ];
 
-const VISION_LEAD = "To define the gold standard of product execution";
-const VISION_REST = " where advanced technology meets luxury brand design.";
+const VISION_LEAD = "To make well-built software and strong design";
+const VISION_REST = " available to every growing business.";
 
 // Loud, full-bleed motion behind the Vision text: a spinning light sweep, expanding rings and a drifting dot grid.
 const VisionBackdrop = () => (
@@ -114,7 +114,7 @@ const AboutSection = () => {
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 [background:radial-gradient(360px_circle_at_var(--mx,50%)_var(--my,50%),rgba(59,130,246,0.18),transparent_70%)]"
             />
-            <Feature className="relative" badge="Mission" title="Equipping hyper-growth teams with" advantages={MISSION} />
+            <Feature className="relative" badge="Mission" title="We help growing businesses with" advantages={MISSION} />
           </article>
         </motion.div>
       </div>

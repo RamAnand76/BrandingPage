@@ -14,7 +14,7 @@ const VALUES = [
   { t: "Execution", d: "We agree the scope and timeline up front, then ship production-grade work." },
   { t: "Design-first", d: "Designers and engineers work on one team for the whole project." },
   { t: "Direct partnership", d: "You talk directly to the people building your product." },
-  { t: "Built to scale", d: "Digital products made to command attention and grow with you." },
+  { t: "Built to grow", d: "Clean code and clear handover, so your product can grow after launch." },
 ];
 
 const Eyebrow = ({ children }: { children: string }) => (
@@ -87,7 +87,7 @@ export const AboutHero = () => {
             <Eyebrow>About Rhevez</Eyebrow>
           </motion.div>
           <h1 className="mt-6 max-w-[16ch] text-[clamp(44px,7.4vw,108px)] leading-[0.98] font-extrabold tracking-[-0.045em] text-white">
-            {["The standard is broken.", "We rebuilt it."].map((line, i) => (
+            {["One team.", "Design to launch."].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.1em]">
                 <motion.span
                   className={`block ${i ? "accent-text" : ""}`}
@@ -106,7 +106,7 @@ export const AboutHero = () => {
             transition={{ duration: 1, delay: 0.7 }}
             className="mt-7 max-w-[46ch] text-base md:text-lg leading-relaxed text-white/70"
           >
-            Premium engineering and world-class design, under one roof.
+            Designers and engineers working together on your product, and you talk directly to the people building it.
           </motion.p>
           </div>
         </header>
