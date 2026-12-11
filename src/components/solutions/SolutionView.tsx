@@ -131,7 +131,7 @@ export const SolutionView = ({ solution: s, others }: { solution: Solution; othe
                       <span className="mt-1 block text-sm font-medium text-white/45">{t.from.usd}</span>
                     </>
                   ) : (
-                    <span className="text-white/70">Priced after a call</span>
+                    <span className="text-white/70">{t.priceNote ?? "Priced after a call"}</span>
                   )}
                 </p>
                 <button

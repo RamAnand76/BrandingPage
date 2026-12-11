@@ -29,7 +29,7 @@ const allFaqs = [
     num: "04",
     category: "Pricing",
     question: "Do you offer monthly support after launch?",
-    answer: "Yes. We offer monthly support plans shaped around what your product needs. These plans cover server maintenance, security updates, minor feature additions, and continuous model prompt fine-tuning."
+    answer: "Yes. Monthly support plans start from ₹8,000 ($200) a month, shaped around what your product needs. These plans cover server maintenance, security updates, minor feature additions, and continuous model prompt fine-tuning."
   },
   {
     num: "05",

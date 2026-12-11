@@ -34,7 +34,7 @@ export const SolutionsList = () => {
           ))}
         </h1>
         <p className="mt-7 max-w-[52ch] text-base md:text-lg leading-relaxed text-white/65">
-          Services describe what we do. A solution is the finished result, with a package for each stage you might be at. Prices come after a short call.
+          Services describe what we do. A solution is the finished result, with a package for each stage you might be at. Starting prices are shown; the final price is set after a short call.
         </p>
 
         <div className="mt-16 border-t border-white/10">

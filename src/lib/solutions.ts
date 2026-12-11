@@ -10,6 +10,8 @@ export interface Tier {
   includes: string[];
   /** Leave unset until the team approves a price; the page then shows "Get a quote". */
   from?: { inr: string; usd: string };
+  /** Shown instead of a price when there is no "from" price, e.g. "Custom quote". */
+  priceNote?: string;
   popular?: boolean;
   /** What the button says: a specific next step, not a generic "ask" */
   cta: string;
@@ -43,12 +45,14 @@ export const solutions: Solution[] = [
     tiers: [
       {
         name: "Prototype",
+        priceNote: "Talk with our team",
         cta: "Scope a prototype",
         summary: "A clear plan and something you can click through.",
         includes: ["Scoping workshop and feature list", "User flows and screen designs", "Clickable prototype", "Technical plan and estimate"],
       },
       {
         name: "MVP",
+        priceNote: "Talk with our team",
         cta: "Plan the MVP",
         summary: "A working first release in production.",
         popular: true,
@@ -56,6 +60,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Full product",
+        priceNote: "Talk with our team",
         cta: "Discuss a roadmap",
         summary: "Build past the first release with a dedicated team.",
         includes: ["A roadmap beyond the MVP", "Integrations and AI features", "Dedicated engineers and designer", "Ongoing support"],
@@ -73,12 +78,14 @@ export const solutions: Solution[] = [
     tiers: [
       {
         name: "Landing page",
+        from: { inr: "₹20,000", usd: "$500" },
         cta: "Brief a landing page",
         summary: "One focused page for one offer.",
         includes: ["Custom design for mobile and desktop", "Contact form with email alerts", "Analytics set up", "Hosting and launch"],
       },
       {
         name: "Business website",
+        from: { inr: "₹45,000", usd: "$1,200" },
         cta: "Plan the site",
         summary: "A complete multi-page site.",
         popular: true,
@@ -86,6 +93,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Web platform",
+        from: { inr: "₹1,20,000", usd: "$3,000" },
         cta: "Discuss the platform",
         summary: "A site with custom features.",
         includes: ["Online store, booking or customer portal", "Custom integrations", "Admin tools for your team", "Ongoing support"],
@@ -103,12 +111,14 @@ export const solutions: Solution[] = [
     tiers: [
       {
         name: "Assistant pilot",
+        from: { inr: "₹20,000", usd: "$500" },
         cta: "Pick a use case",
-        summary: "One focused use case, working end to end.",
+        summary: "A simple assistant on a ready AI model, for one task.",
         includes: ["Use-case workshop", "Assistant built on your own content", "Added to your website or app", "Testing and handover"],
       },
       {
         name: "Workflow automation",
+        priceNote: "Custom quote",
         cta: "Map the workflow",
         summary: "Connect the tools you already use.",
         popular: true,
@@ -116,6 +126,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "AI system",
+        priceNote: "Custom quote",
         cta: "Discuss the system",
         summary: "A custom AI product or deeper integration.",
         includes: ["Custom models or pipelines", "Integration with internal systems", "Security and access review", "Ongoing support"],
@@ -133,12 +144,14 @@ export const solutions: Solution[] = [
     tiers: [
       {
         name: "Logo & basics",
+        from: { inr: "₹12,000", usd: "$300" },
         cta: "Start the logo",
         summary: "The core marks and a simple palette.",
         includes: ["Logo concepts and one refined direction", "Colours and typography", "Logo files for web and print"],
       },
       {
         name: "Brand kit",
+        from: { inr: "₹30,000", usd: "$800" },
         cta: "Build the kit",
         summary: "Everything to stay consistent.",
         popular: true,
@@ -146,6 +159,7 @@ export const solutions: Solution[] = [
       },
       {
         name: "Launch campaign",
+        from: { inr: "₹60,000", usd: "$1,500" },
         cta: "Plan the launch",
         summary: "A brand plus the visuals to announce it.",
         includes: ["Everything in Brand kit", "Launch graphics and short motion pieces", "Website visuals", "Ongoing design support"],
