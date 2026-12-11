@@ -92,7 +92,8 @@ const services: {
 export const ExpertServices = () => {
   const { setContactModalOpen } = useContactModal();
   const reduce = useReducedMotion() ?? false;
-  const [open, setOpen] = useState<string | null>(null);
+  // Rows open independently, so opening one never collapses a row above it and shifts the page.
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
   const [hover, setHover] = useState<string | null>(null);
 
   return (
@@ -111,7 +112,7 @@ export const ExpertServices = () => {
 
         <div>
           {services.map((s) => {
-            const isOpen = open === s.id;
+            const isOpen = open.has(s.id);
             const on = isOpen || hover === s.id;
             return (
               <div
@@ -132,8 +133,9 @@ export const ExpertServices = () => {
                 />
 
                 {/* Ambient motion graphic */}
+                {/* Only behind a closed row: on an open row it would run through the description text. */}
                 <AnimatePresence>
-                  {on && (
+                  {hover === s.id && !isOpen && (
                     <motion.div
                       key="scene"
                       initial={{ opacity: 0 }}
@@ -156,7 +158,14 @@ export const ExpertServices = () => {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`service-${s.id}`}
-                  onClick={() => setOpen((p) => (p === s.id ? null : s.id))}
+                  onClick={() =>
+                    setOpen((p) => {
+                      const n = new Set(p);
+                      if (n.has(s.id)) n.delete(s.id);
+                      else n.add(s.id);
+                      return n;
+                    })
+                  }
                   className="relative z-10 w-full text-left py-7 md:py-10 grid grid-cols-[1fr_auto] md:grid-cols-[minmax(260px,0.95fr)_1.05fr_auto] items-baseline gap-x-4 md:gap-x-8 gap-y-2"
                 >
                   <h3 className="text-[26px] md:text-[40px] leading-[1.05] font-extrabold tracking-tight text-white">{s.title}</h3>
@@ -174,16 +183,15 @@ export const ExpertServices = () => {
                   </span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`service-${s.id}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.55, ease: [0.32, 0.72, 0, 1] }}
-                      className="relative z-10 overflow-hidden"
-                    >
+                {/* CSS grid-rows animation: no height measuring, so the page zoom can't cut the panel short. */}
+                <div
+                  id={`service-${s.id}`}
+                  className={cn(
+                    "relative z-10 grid transition-[grid-template-rows,opacity,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                    isOpen ? "grid-rows-[1fr] opacity-100 visible" : "grid-rows-[0fr] opacity-0 invisible"
+                  )}
+                >
+                  <div className="overflow-hidden">
                       <div className="pb-9 md:pb-12 flex flex-col gap-6 max-w-3xl">
                         <p className="text-neutral-200 text-base md:text-xl font-light leading-relaxed">{s.description}</p>
                         <ul className="flex flex-wrap gap-2">
@@ -205,9 +213,8 @@ export const ExpertServices = () => {
                           <ArrowUpRight className="w-4 h-4" />
                         </button>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  </div>
+                </div>
               </div>
             );
           })}

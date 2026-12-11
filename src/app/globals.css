@@ -58,7 +58,7 @@
   /* Looping ambient motion stops for visitors who ask for less motion. Scroll-driven effects are
      kept on purpose; they only move while the visitor scrolls. */
   @media (prefers-reduced-motion: reduce) {
-    .animate-marquee,
+    /* The logo strip is left out on purpose: it keeps moving (hover pauses it). */
     .animate-gradient,
     .animate-rainbow,
     .animate-border-beam,
