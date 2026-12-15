@@ -19,12 +19,14 @@ interface ContactModalProps {
 export function ContactModal({ isOpen, onOpenChange, service }: ContactModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px] max-h-[92vh] overflow-y-auto p-0 bg-[#060606]/95 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(50,117,248,0.15)] rounded-lg overflow-hidden">
+      <DialogContent className="sm:max-w-[500px] p-0 bg-[#060606]/95 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(50,117,248,0.15)] rounded-lg overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="relative"
+          // The form scrolls in here so the close button stays put; data-lenis-prevent lets the wheel reach it.
+          data-lenis-prevent
+          className="relative max-h-[calc(92dvh/var(--page-zoom,1))] overflow-y-auto overscroll-contain custom-scrollbar"
         >
           <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#3275F8]/15 to-transparent pointer-events-none" />
           <DialogHeader className="p-8 pb-4 text-center">
