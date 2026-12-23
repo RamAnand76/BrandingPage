@@ -12,15 +12,15 @@ export const CustomBackground = () => {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 70% 30%, rgba(37,99,235,0.45), transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(34,211,238,0.2), transparent 55%)",
+            "radial-gradient(ellipse at 70% 30%, rgba(50,117,248,0.45), transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(92,155,255,0.2), transparent 55%)",
         }}
       />
 
-      {/* ═══ GLASS FOLD SHADER (brand blue + cyan) ═══ */}
+      {/* ═══ GLASS FOLD SHADER (brand blue + a light tint of it) ═══ */}
       <GlassFold
-        color1="#2563eb"
+        color1="#3275F8"
         color2="#030303"
-        color3="#22d3ee"
+        color3="#5C9BFF"
         speed={0.5}
         className="absolute inset-0"
       />
