@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${job.title} | Careers at Rhevez`,
     description: job.description,
+    alternates: { canonical: `https://rhevez.com/careers/${job.slug}` },
     openGraph: {
       title: `${job.title} | Careers at Rhevez`,
       description: job.description,

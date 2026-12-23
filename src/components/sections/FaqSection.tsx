@@ -4,46 +4,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, Search, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { allFaqs } from "@/lib/faqs";
 
-// Flat list of FAQs with category tags
-const allFaqs = [
-  {
-    num: "01",
-    category: "General",
-    question: "Who owns the intellectual property and code?",
-    answer: "You own 100% of the intellectual property and code. Upon project completion and final payment, the complete git repository, custom designs, database schemas, and configuration credentials are fully handed over to your team with no recurring licensing fees."
-  },
-  {
-    num: "02",
-    category: "General",
-    question: "What is your typical project timeline?",
-    answer: "Depending on scope, custom MVP projects take between 4 to 8 weeks. Enterprise software or complex integrations typically span 8 to 16 weeks. We work in 2-week sprints, providing live staging site updates so you can test features in real-time."
-  },
-  {
-    num: "03",
-    category: "General",
-    question: "How do we get started with your team?",
-    answer: "Contact us to schedule a discovery call, after which we will provide a detailed scope of work, technical architecture plan, and cost estimations. Once agreed, we immediately begin sprint kickoff."
-  },
-  {
-    num: "04",
-    category: "Pricing",
-    question: "Do you offer monthly support after launch?",
-    answer: "Yes. Monthly support plans start from ₹8,000 ($200) a month, shaped around what your product needs. These plans cover server maintenance, security updates, minor feature additions, and continuous model prompt fine-tuning."
-  },
-  {
-    num: "05",
-    category: "Integrations",
-    question: "What tech stacks do you specialize in?",
-    answer: "We specialize in modern, highly scalable technologies. Our core stack includes Next.js, React, Node.js, Python (FastAPI/Django), PostgreSQL, Redis, Docker, and various vector databases like Pinecone, pgvector, or Qdrant for AI applications."
-  },
-  {
-    num: "06",
-    category: "Support",
-    question: "Do you provide post-launch support and model updates?",
-    answer: "Yes. Support packages cover server maintenance, security updates, feature additions, and prompt fine-tuning as LLM models upgrade, so your AI features keep working as the underlying models change."
-  }
-];
 
 const categories = ["All", "General", "Pricing", "Integrations", "Support"];
 
@@ -156,6 +118,8 @@ export const FaqSection = () => {
                   >
                     <button
                       onClick={() => toggleFaq(faq.num)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-${faq.num}`}
                       className="w-full flex items-center justify-between text-left p-5 md:p-6 gap-4"
                     >
                       <div className="flex items-center gap-5 md:gap-8 flex-1 pr-4">
@@ -173,20 +137,17 @@ export const FaqSection = () => {
                       </div>
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: "easeInOut" }}
-                        >
-                          <div className="px-5 md:px-6 pb-6 pt-2 pl-[4.5rem] md:pl-[5.5rem] text-sm md:text-base text-neutral-400 leading-relaxed font-light">
-                            {faq.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* Answers stay in the HTML (search engines and AI tools read them); closed ones collapse with CSS. */}
+                    <div
+                      id={`faq-${faq.num}`}
+                      className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100 visible" : "grid-rows-[0fr] opacity-0 invisible"}`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 md:px-6 pb-6 pt-2 pl-[4.5rem] md:pl-[5.5rem] text-sm md:text-base text-neutral-400 leading-relaxed font-light">
+                          {faq.answer}
+                        </div>
+                      </div>
+                    </div>
                   </motion.div>
                 );
               })

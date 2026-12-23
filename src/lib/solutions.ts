@@ -2,7 +2,7 @@
 // Everything here is DRAFT copy for the team to approve. Prices are left out on purpose:
 // add `from: { inr: "...", usd: "..." }` to a tier and its "from" price appears on the pages.
 // Pages stay noindex and out of the sitemap until `SOLUTIONS_APPROVED` is true.
-export const SOLUTIONS_APPROVED = false;
+export const SOLUTIONS_APPROVED = true;
 
 export interface Tier {
   name: string;

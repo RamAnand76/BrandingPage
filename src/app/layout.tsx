@@ -11,14 +11,15 @@ import Preloader from "@/components/Preloader";
 import { ContactModalProvider } from "@/context/ContactModalContext";
 import { CookieConsent } from "@/components/privacy/CookieConsent";
 import Analytics from "@/components/Analytics";
+import { solutions } from "@/lib/solutions";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rhevez.com'),
   title: {
     template: "%s | Rhevez",
-    default: "Rhevez — AI-Powered Product Engineering Studio",
+    default: "Rhevez — Websites, Apps and AI Assistants for Businesses",
   },
-  description: "We engineer AI-powered digital products for ambitious businesses. Rhevez (Rhevez LLP) delivers design-first product engineering, custom AI systems, cyber security and digital marketing.",
+  description: "Rhevez designs and builds business websites, web and mobile apps, AI assistants and brand identities for clients in India and abroad. Websites from ₹20,000 ($500).",
   keywords: [
     "Rhevez",
     "Rhevez LLP",
@@ -37,9 +38,6 @@ export const metadata: Metadata = {
     "Brand Identity"
   ],
   authors: [{ name: "Rhevez" }],
-  alternates: {
-    canonical: "https://rhevez.com",
-  },
   verification: {
     google: "ia9izdQwctLX-20p5INS7Mr0rAoO-0CIQTtXvDmw70w",
     yandex: "cbe2282ceccbf6db",
@@ -50,8 +48,8 @@ export const metadata: Metadata = {
     apple: "/lovable-uploads/logo.png",
   },
   openGraph: {
-    title: "Rhevez — AI-Powered Product Engineering Studio",
-    description: "We engineer AI-powered digital products for ambitious businesses. AI powered. Human focused.",
+    title: "Rhevez — Websites, Apps and AI Assistants for Businesses",
+    description: "Business websites, web and mobile apps, AI assistants and brand identities, for clients in India and abroad.",
     url: "https://rhevez.com",
     siteName: "Rhevez",
     images: [
@@ -93,7 +91,10 @@ const orgSchema = {
     "width": 512,
     "height": 512
   },
-  "description": "Rhevez is an AI and software development company based in India, building custom digital products, AI systems, and software solutions for businesses.",
+  "description": "Rhevez is a design and software studio in India building business websites, web and mobile apps, AI assistants and brand identities for clients in India and abroad.",
+  "email": "info@rhevez.com",
+  "telephone": "+91-7012445960",
+  "areaServed": ["IN", "GB", "US", "AU", "NZ", "SE", "CH"],
   "foundingDate": "2025",
   "knowsAbout": ["Software Development", "Artificial Intelligence", "Product Engineering", "Brand Identity", "Mobile App Development", "AI Agents"],
   "address": {
@@ -116,12 +117,11 @@ const orgSchema = {
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Rhevez Core Services",
-    "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Product Engineering", "description": "Premium software development including Next.js web apps, mobile apps, and robust API architectures." } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI & Autonomous Agents", "description": "Custom agentic intelligence pipelines, LLM fine-tuning, and automated operational orchestration." } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brand Identity Design", "description": "Visionary visual direction, typography packages, and custom logo systems for scaling startups." } }
-    ]
+    "name": "Rhevez solutions",
+    "itemListElement": solutions.map((s) => ({
+      "@type": "Offer",
+      "itemOffered": { "@type": "Service", "name": s.title, "description": s.summary, "url": `https://rhevez.com/solutions/${s.slug}` },
+    })),
   }
 };
 
@@ -131,21 +131,7 @@ const websiteSchema = {
   "@id": "https://rhevez.com/#website",
   "name": "Rhevez",
   "url": "https://rhevez.com/",
-  "publisher": { "@id": "https://rhevez.com/#organization" },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": { "@type": "EntryPoint", "urlTemplate": "https://rhevez.com/?q={search_term_string}" },
-    "query-input": "required name=search_term_string"
-  }
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "What services does Rhevez offer?", "acceptedAnswer": { "@type": "Answer", "text": "Rhevez specializes in high-fidelity Product Engineering, autonomous AI & Machine Learning workflow designs, and modern Brand Identity systems." } },
-    { "@type": "Question", "name": "How does Rhevez collaborate with startups?", "acceptedAnswer": { "@type": "Answer", "text": "We operate in a 5-step collaboration timeline including Discovery, Strategy & blueprinting, Bespoke Production, Security Hardening, and Launch & Scaling." } }
-  ]
+  "publisher": { "@id": "https://rhevez.com/#organization" }
 };
 
 export default function RootLayout({
@@ -160,7 +146,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: "if(/[?&](gclid|fbclid|utm_[a-z]+)=/.test(location.search))document.documentElement.classList.add('ad-visit')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       </head>
       <body className="antialiased overflow-x-hidden">
         <QueryProvider>

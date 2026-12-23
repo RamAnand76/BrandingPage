@@ -27,8 +27,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default function SolutionPage({ params }: PageProps) {
   const solution = getSolution(params.slug);
   if (!solution) notFound();
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: solution.title,
+    description: solution.summary,
+    url: `https://rhevez.com/solutions/${solution.slug}`,
+    provider: { "@id": "https://rhevez.com/#organization" },
+    offers: solution.tiers.map((t) => ({ "@type": "Offer", name: t.name, description: t.priceNote ?? "Priced after a call" })),
+  };
   return (
     <div className="min-h-screen bg-black text-foreground flex flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <Navigation />
       <main className="flex-1 w-full">
         <SolutionView solution={solution} others={solutions.filter((s) => s.slug !== solution.slug)} />

@@ -1,14 +1,27 @@
 # Rhevez (Rhevez LLP)
 
-AI powered. Human focused. We build complete digital products that help businesses grow, operate smarter, and stay ahead. Empowering businesses with custom software development and luxury branding.
+Rhevez is a design and software studio in India. We build business websites, web and mobile apps, AI assistants and brand identities for small and growing businesses in India and abroad.
 
 Also searched/known as: Rhevez LLP, Rhevez company, Rhevez India, Rhevez AI, revez.
 
-## Core Services
+## Packages and starting prices
 
-- **Product Engineering**: High-fidelity, design-first custom software development. We build custom Next.js web applications, mobile apps, and robust API architectures.
-- **AI & Autonomous Agents**: Deploying autonomous agentic intelligence pipelines, custom LLM orchestration layers, and custom fine-tuned machine learning models.
-- **Brand Identity Design**: Visionary visual direction, style guidelines, typography packages, and custom logo systems.
+- **Business Website Launch**: landing page from ₹20,000 ($500); business website from ₹45,000 ($1,200); web platform from ₹1,20,000 ($3,000). https://rhevez.com/solutions/business-website
+- **AI Assistant & Automation**: a simple assistant on a ready AI model, for one task, from ₹20,000 ($500); workflow automation and larger AI systems by custom quote. https://rhevez.com/solutions/ai-assistant
+- **MVP & Web App Build**: prototype, MVP or full product, priced after a call with the team. https://rhevez.com/solutions/mvp-web-app
+- **Brand Identity Pack**: from ₹12,000 ($300), ₹30,000 ($800) and ₹60,000 ($1,500). https://rhevez.com/solutions/brand-identity
+- **Monthly support after launch**: from ₹8,000 ($200) a month.
+
+All packages: https://rhevez.com/solutions
+
+## Other services
+
+Web and mobile apps, AI and automation, cybersecurity, product engineering, graphic design, motion graphics and short-form video ads.
+
+## Work
+
+Case studies: https://rhevez.com/case-studies
+Projects: https://rhevez.com/our-works
 
 ## Team & Leadership
 
@@ -23,5 +36,6 @@ Also searched/known as: Rhevez LLP, Rhevez company, Rhevez India, Rhevez AI, rev
 ## Contact Information
 
 - **Website**: https://rhevez.com
+- **Phone and WhatsApp**: +91 70124 45960
 - **Email**: info@rhevez.com
-- **Locations**: India / Remote
+- **Locations**: India; working with clients worldwide

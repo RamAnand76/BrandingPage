@@ -1,7 +1,17 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import Navigation from "@/components/Navigation";
+import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { allFaqs } from "@/lib/faqs";
+
+export const metadata: Metadata = { alternates: { canonical: "https://rhevez.com" } };
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: allFaqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+};
 
 // Everything below the hero is split into its own chunk (still server-rendered, so the HTML keeps the content),
 // which keeps the first JavaScript the browser must run down to the nav and hero.
@@ -20,7 +30,9 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-black text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Navigation />
+      <h1 className="sr-only">Rhevez: websites, web and mobile apps, AI assistants and brand identities for businesses</h1>
 
       {/* New Hero Section */}
       <HeroSection />
